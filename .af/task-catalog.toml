@@ -1,0 +1,57 @@
+schema = "af.task-catalog/2"
+code_policy = ".af/code-policy.toml"
+no_match = "refuse"
+
+[review]
+generation = 2
+gate = "major"
+clean_rounds = 1
+max_rounds = 2
+allow_targeted_repairs = false
+
+[review.reviewers]
+bugs = "required"
+correctness = "required"
+
+[packages."onboard/bugs"]
+version = "1.5.0"
+digest = "sha256:e1be955b33089b43f14edaa3e607f4faff71cdc68b4c749e0f576c60d0b42320"
+path = ".af/task-packages/onboard/bugs"
+
+[packages."onboard/correctness"]
+version = "1.3.0"
+digest = "sha256:ae389e8a4d879aa9909580329aee5f554cd72783f3e8d8b331c356993f57fa6b"
+path = ".af/task-packages/onboard/correctness"
+
+[packages."onboard/evaluator"]
+version = "1.2.0"
+digest = "sha256:b341d810b0b7e04a10ab338d545c3f602066ea7e7ce4d3fe1c8befe609a88e46"
+path = ".af/task-packages/onboard/evaluator"
+
+[packages."onboard/implementation-reviewed"]
+version = "1.4.0"
+digest = "sha256:dd8fd6451cae87e4c3f9451f836808081bc39cb82d5fc3c4ff6dcb73b06689c1"
+path = ".af/task-packages/onboard/implementation-reviewed"
+
+[packages."onboard/implementer"]
+version = "1.7.0"
+digest = "sha256:311a7faafdb812fec2830fc29c71fd59c5912f15443aa48af587398dd7138177"
+path = ".af/task-packages/onboard/implementer"
+
+[packages."onboard/review-code"]
+version = "1.1.0"
+digest = "sha256:7e87d11b3171deab2365d6a76f24c966ef14f072f0fd43251883c6da27437c51"
+path = ".af/task-packages/onboard/review-code"
+
+[packages."onboard/review-decisions"]
+version = "1.0.0"
+digest = "sha256:074fa528b03979afbb8f972b948cb30a31ed0b3729417e001a1eae70ebd19181"
+path = ".af/task-packages/onboard/review-decisions"
+
+[independence]
+command_workers_by_package = true
+distinct_principals = true
+distinct_providers = false
+distinct_models = false
+
+[providers]
