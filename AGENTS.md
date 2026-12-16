@@ -25,6 +25,8 @@
 
 ## Порядок реализации и проверки
 
+Для ближайшей демонстрации учитывай [ревью плана v4](analysis/review-v4.md). Замер задержки прямого эфира и автоскейлинг архива — два самостоятельных опыта. Экономию и эффект масштабирования live подтверждай отдельными измерениями.
+
 Сверяйся с [Wiki](https://github.com/Taurwain/distributed_streaming_archive/wiki), [архитектурой](https://github.com/Taurwain/distributed_streaming_archive/wiki/Prototype-Architecture), [планом проверки](https://github.com/Taurwain/distributed_streaming_archive/wiki/Validation-Plan) и [задачами](https://github.com/Taurwain/distributed_streaming_archive/issues). При расхождениях отмечай отклонение и влияние на приёмку.
 
 1. После согласования контракта веди параллельно K-07–09 (стенд, три HLS-записи по 60 секунд, каталог и API) и K-17 (публикации).

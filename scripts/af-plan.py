@@ -42,6 +42,7 @@ if args.kind == "implement":
     cmd = ["task", "plan", "--authority", base]
 else:
     task.update(pipeline=dict(name="onboard/review-code", fallback="refuse"), strategy="light")
+    task["requirements"] = {"review_scope": args.goal}
     cmd = ["review", "plan", "--base", "HEAD", "--uncommitted"]
 
 with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as request:
