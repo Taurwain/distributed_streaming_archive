@@ -1,0 +1,8 @@
+repo	archived	license	last_push_utc	branch	latest_release	published_utc	url
+bluenviron/mediamtx	false	MIT	2026-12-16T17:02:14Z	main	v1.22.1	2026-12-03T08:21:18Z	https://github.com/bluenviron/mediamtx/releases/tag/v1.22.1
+pion/webrtc	false	MIT	2026-12-16T23:05:00Z	main	v4.2.30	2026-12-13T03:46:38Z	https://github.com/pion/webrtc/releases/tag/v4.2.30
+livekit/livekit	false	Apache-2.0	2026-12-16T19:10:51Z	master	v1.14.1	2026-12-16T11:44:03Z	https://github.com/livekit/livekit/releases/tag/v1.14.1
+ossrs/srs	false	MIT	2026-12-12T16:38:17Z	develop	v6.0-r4	2026-12-05T22:33:25Z	https://github.com/ossrs/srs/releases/tag/v6.0-r4
+OvenMediaLabs/OvenMediaEngine	false	AGPL-3.0	2026-12-16T11:09:38Z	master	v0.21.3	2026-12-04T08:31:29Z	https://github.com/OvenMediaLabs/OvenMediaEngine/releases/tag/v0.21.3
+kubernetes-sigs/prometheus-adapter	false	Apache-2.0	2026-09-18T03:09:28Z	master	v0.12.0	2024-05-17T09:19:16Z	https://github.com/kubernetes-sigs/prometheus-adapter/releases/tag/v0.12.0
+kedacore/keda	false	Apache-2.0	2026-12-16T10:14:37Z	main	v2.21.2	2026-12-16T10:14:37Z	https://github.com/kedacore/keda/releases/tag/v2.21.2
