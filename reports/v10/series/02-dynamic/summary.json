@@ -1,0 +1,187 @@
+{
+  "pod_s": 2517.848670984,
+  "ready_s": 2499.9371087100008,
+  "terminating_s": 23.8258352749981,
+  "cpu_req_s": 251.78486709840035,
+  "cpu_actual_s": 8.859848452636681,
+  "system_pod_s": 6613.186434527997,
+  "system_cpu_req_s": 610.1269214084978,
+  "system_cpu_actual_s": 68.72140881314637,
+  "cpu_covered_pod_s": 2487.78284520701,
+  "system_cpu_covered_pod_s": 6583.120608751007,
+  "memory_max_bytes": 56221696,
+  "memory_covered_s": 1021.3609536520016,
+  "samples": 514,
+  "max_gap_s": 2.041590893997636,
+  "short_pods_missing_stats": 0,
+  "watch_restarts": 0,
+  "memory_avg_bytes": 32899499.285244856,
+  "valid": true,
+  "issues": [],
+  "mode": "dynamic",
+  "pair": 1,
+  "smoke": false,
+  "start": 41934.022070837,
+  "end": 42957.856511723,
+  "UTC_end": "2026-12-17T11:29:19.729+00:00",
+  "phases": {
+    "P1": {
+      "total": {
+        "attempts": 3000,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 18.955,
+        "bytes": 3097798200,
+        "max_lag_ms": 1.81
+      },
+      "a": {
+        "attempts": 1500,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 20.227,
+        "bytes": 1552880000,
+        "max_lag_ms": 1.81
+      },
+      "b": {
+        "attempts": 1500,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 17.758,
+        "bytes": 1544918200,
+        "max_lag_ms": 0.84
+      }
+    },
+    "P2": {
+      "total": {
+        "attempts": 2880,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 18.18,
+        "bytes": 2980574184,
+        "max_lag_ms": 5.07
+      },
+      "a": {
+        "attempts": 2700,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 18.197,
+        "bytes": 2795184000,
+        "max_lag_ms": 5.07
+      },
+      "b": {
+        "attempts": 180,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 17.895,
+        "bytes": 185390184,
+        "max_lag_ms": 0.39
+      }
+    },
+    "P3": {
+      "total": {
+        "attempts": 600,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 17.522,
+        "bytes": 619559640,
+        "max_lag_ms": 10.92
+      },
+      "a": {
+        "attempts": 300,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 17.066,
+        "bytes": 310576000,
+        "max_lag_ms": 10.92
+      },
+      "b": {
+        "attempts": 300,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 17.772,
+        "bytes": 308983640,
+        "max_lag_ms": 0.59
+      }
+    },
+    "P4": {
+      "total": {
+        "attempts": 0,
+        "errors": 0,
+        "errors_pct": null,
+        "p95_ms": null,
+        "bytes": 0,
+        "max_lag_ms": 0
+      },
+      "a": {
+        "attempts": 0,
+        "errors": 0,
+        "errors_pct": null,
+        "p95_ms": null,
+        "bytes": 0,
+        "max_lag_ms": 0
+      },
+      "b": {
+        "attempts": 0,
+        "errors": 0,
+        "errors_pct": null,
+        "p95_ms": null,
+        "bytes": 0,
+        "max_lag_ms": 0
+      }
+    },
+    "P5": {
+      "total": {
+        "attempts": 1,
+        "errors": 0,
+        "errors_pct": 0.0,
+        "p95_ms": 10.037,
+        "bytes": 1099800,
+        "max_lag_ms": 0.01
+      },
+      "warm_s": 3.829042612000194,
+      "hot": {
+        "registered_at": "2026-12-17T11:11:36.475046Z",
+        "id": "c",
+        "title": "Прибой",
+        "duration_seconds": 60,
+        "state": "HOT",
+        "available": true,
+        "playback_url": "/media/c/index.m3u8",
+        "status_url": "/api/videos/c/status",
+        "desired": 1,
+        "ready": 1,
+        "rps": 0.1,
+        "mode": "dynamic",
+        "error_code": ""
+      }
+    }
+  },
+  "initial_warming": {
+    "pod_s": 44.5403829600109,
+    "ready_s": 42.62917669201124,
+    "terminating_s": 0.0,
+    "cpu_req_s": 4.45403829600109,
+    "cpu_actual_s": 0.2238261651483382,
+    "system_pod_s": 133.917769340027,
+    "system_cpu_req_s": 12.274559604252492,
+    "system_cpu_actual_s": 0.8358293697218107,
+    "cpu_covered_pod_s": 44.5403829600109,
+    "system_cpu_covered_pod_s": 133.917769340027,
+    "memory_max_bytes": 19513344,
+    "memory_covered_s": 20.438993228999607,
+    "samples": 13,
+    "max_gap_s": 2.030896324002242,
+    "short_pods_missing_stats": 0,
+    "watch_restarts": 0,
+    "memory_avg_bytes": 6774558.509264785,
+    "valid": true,
+    "issues": []
+  },
+  "driver_and_observer_cpu_s": 193.52470999999997,
+  "cooled": true,
+  "dropped": 0,
+  "retries": 0,
+  "bytes": 6699031824,
+  "cpu_req_per_GiB": 40.3568679111613,
+  "slo_pass": true
+}

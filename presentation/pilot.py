@@ -42,4 +42,39 @@ data = dict(
         webrtc={k: whep[k] for k in ('validFrames', 'seconds', 'p95Ms', 'dropped')}),
     checks={**dict.fromkeys(evidence,'pass'), **dict.fromkeys(('recording','live_hpa'),'not-run')},
     evidence=evidence)
+recorded = reports / "recording"
+events = {e["event"]:e for e in json.loads((recorded / "events.json").read_text())}
+assert events["registered"]["state"] == "COLD" and events["replay"]["state"] == "HOT"
+assert events["verified"]["segments"] == 10 and events["idempotent_retry"]["status"] == "pass"
+assert "PASS  session VOD" in (recorded / "restart.txt").read_text()
+assert "PASS, no horizontal overflow" in (recorded / "srt.txt").read_text()
+data["checks"]["recording"]="pass"
+data["evidence"]["recording"]="reports/recording/README.md"
+old = reports / "v10/initial"
+first = json.loads((old/"comparison.json").read_text())
+lost = [r for r in map(json.loads,(old/"06-dynamic/requests.jsonl").read_text().splitlines()) if not r["ok"]]
+assert len(lost)==1 and lost[0]["phase"]=="P3" and lost[0]["code"]==503 and lost[0]["file"]=="seg027.ts"
+assert not first["comparable"] and not first["passed"]
+assert "SuccessfulRescale" in (old/"06-dynamic/scale-down.txt").read_text()
+assert (reports/"v10/drain.txt").read_text().count("seg027.ts=200 verified")==6
+data["archive"]["initial_series"]=first["pairs"]
+comparison = reports / "v10/series/comparison.json"
+if comparison.exists():
+    results = json.loads(comparison.read_text())
+    assert len(results["runs"])==6 and len(results["pairs"])==3
+    data["archive"].update(pairs=results["pairs"], comparable=results["comparable"],
+                           series_source="reports/v10/series/comparison.csv", observations=results["runs"])
+    folder = comparison.parent / "02-dynamic"
+    marks = {e["event"]:e["t"] for e in map(json.loads,(folder/"events.jsonl").read_text().splitlines())}
+    points = []
+    for row in map(json.loads,(folder/"metrics.jsonl").read_text().splitlines()):
+        if row["t"] >= marks["P5"]:
+            break
+        ready = [row["videos"][key]["ready"] for key in ("a","b")]
+        if row["t"] <= marks["P1"]:
+            points = [[0,*ready]]
+        elif ready != points[-1][1:]:
+            points.append([round(row["t"]-marks["P1"],3),*ready])
+    points.append([1020,*points[-1][1:]])
+    data["archive"]["paired_trace"] = points
 (here / 'data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')

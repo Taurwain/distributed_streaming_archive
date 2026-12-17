@@ -1,0 +1,494 @@
+{
+  "a": {
+    "id": "a",
+    "title": "Северное сияние",
+    "origin_uri": "origin://a",
+    "duration_seconds": 60,
+    "profile": "hls-720p",
+    "files": [
+      {
+        "path": "index.m3u8",
+        "size_bytes": 981,
+        "sha256": "ea01579dccd0e8bdf0fd4146ef59c298f97af7fbcddae2bd2d8be79fe1998c81"
+      },
+      {
+        "path": "seg000.ts",
+        "size_bytes": 1063704,
+        "sha256": "816e3dd8e11ad455313c43d7214d0b28fc9d96917fdb0f2f90c1075c9918e26c"
+      },
+      {
+        "path": "seg001.ts",
+        "size_bytes": 1074984,
+        "sha256": "f632520151025c67f375f8aa04fc5d24171758defab099e4dd098a4d317a8a42"
+      },
+      {
+        "path": "seg002.ts",
+        "size_bytes": 1067088,
+        "sha256": "08c120d86dfcf824f3ab5f40a92eeceda9e54c1d12daf84217af6c071dd8233c"
+      },
+      {
+        "path": "seg003.ts",
+        "size_bytes": 1059192,
+        "sha256": "dec6eb356f27a77e918f23811d98a309d9e7340ef7f073a16e1b47e2b6fd10c6"
+      },
+      {
+        "path": "seg004.ts",
+        "size_bytes": 1042084,
+        "sha256": "8528e088bb0a109b01026f85dfbbd35a76195eff8c9aa7af123384d259745fdc"
+      },
+      {
+        "path": "seg005.ts",
+        "size_bytes": 1031556,
+        "sha256": "9655cdaf088e8a1c06181d003296ab8f501334867748dfcefe26f9fee3b9006f"
+      },
+      {
+        "path": "seg006.ts",
+        "size_bytes": 1025164,
+        "sha256": "ab4120293626127b86688c09875354c679372d0bfbff435351b8a886d296391f"
+      },
+      {
+        "path": "seg007.ts",
+        "size_bytes": 1035504,
+        "sha256": "3689065efa6ee892573de157fdd1e79cb79ec287674372c26dc1932d4cf4b6aa"
+      },
+      {
+        "path": "seg008.ts",
+        "size_bytes": 1028548,
+        "sha256": "4495560ba4f47d7785239344c0b3af12a363cda86617061d715580370d346926"
+      },
+      {
+        "path": "seg009.ts",
+        "size_bytes": 1034752,
+        "sha256": "d589669fa32d99f179ca81ead6772d4c3a64f72bef0c49940b0340695dcdd569"
+      },
+      {
+        "path": "seg010.ts",
+        "size_bytes": 1028360,
+        "sha256": "ec2cc64548a9627e9a02ea31e51e490f921864ed09db3ed7b60fc5a1b9346792"
+      },
+      {
+        "path": "seg011.ts",
+        "size_bytes": 1026856,
+        "sha256": "45f2f3023143b104d5e4189173686a2f7c6a48a13d6ab2c3c80dac19080ea2bc"
+      },
+      {
+        "path": "seg012.ts",
+        "size_bytes": 1034000,
+        "sha256": "8d4ba3249457e10631e23ff1c84a9ac3b6c8cc5435cd2d9c016f48b1b98a4a7b"
+      },
+      {
+        "path": "seg013.ts",
+        "size_bytes": 1027044,
+        "sha256": "8b1d203abb992296f1909395ee5104191ee435faa5b5515953aa06e0115a064e"
+      },
+      {
+        "path": "seg014.ts",
+        "size_bytes": 1024600,
+        "sha256": "3f470a0272eb973a1aefa13e125297220777d009fb8229b7d030ce6cc53594af"
+      },
+      {
+        "path": "seg015.ts",
+        "size_bytes": 1031556,
+        "sha256": "22ed6d5a454f0052aac72ea27eed985f430b38ff83164e43118f6e5e81629569"
+      },
+      {
+        "path": "seg016.ts",
+        "size_bytes": 1024036,
+        "sha256": "d2b2bc046b0e7b408153b8eb8e37c076e63b1709e6b44854a49caadba0135f35"
+      },
+      {
+        "path": "seg017.ts",
+        "size_bytes": 1036068,
+        "sha256": "e3a18316ca37db5dec6ebb49fc4c2fd8ddb5f32229f286d4b993f19ae118ea25"
+      },
+      {
+        "path": "seg018.ts",
+        "size_bytes": 1030804,
+        "sha256": "f33bdc90aa6536ce79199950636c511394b97e7b8075aec05622d84abdaa4409"
+      },
+      {
+        "path": "seg019.ts",
+        "size_bytes": 1030240,
+        "sha256": "4b2c2d47799485e979a0cf7bba157ca4680a8e080e85bcf4cfa553250befec09"
+      },
+      {
+        "path": "seg020.ts",
+        "size_bytes": 1029300,
+        "sha256": "aa53d70b4ab85bcff138e03942b45b4d5424dc9e50f3a47318b7d1c4df6c8953"
+      },
+      {
+        "path": "seg021.ts",
+        "size_bytes": 1030428,
+        "sha256": "3b7c9da606bae472c43e64a037bb1b8497d40dc36c6384f516cb36b642915bd9"
+      },
+      {
+        "path": "seg022.ts",
+        "size_bytes": 1027984,
+        "sha256": "4ba940c3540c2e5e22fd9a3d74a100112253f4459e0d8618ecc7890d5671bd6f"
+      },
+      {
+        "path": "seg023.ts",
+        "size_bytes": 1032308,
+        "sha256": "904b63ea43e34c162ed7b256b894f9d25be50b19bc3703b257b3084dab201ab7"
+      },
+      {
+        "path": "seg024.ts",
+        "size_bytes": 1026668,
+        "sha256": "ec26f6e21f2432fa0999cd8d79ab662d51411502b7fa7dd98a4906a08d37c261"
+      },
+      {
+        "path": "seg025.ts",
+        "size_bytes": 1026668,
+        "sha256": "29b2848a722108cc654e5a830df436e2e5b23d3238a5b629f5d0edb2853c9ed6"
+      },
+      {
+        "path": "seg026.ts",
+        "size_bytes": 1027232,
+        "sha256": "a7df26e4c00b579f7b117bec1293d8fa3b120b1448b635d1123170b8d757e14f"
+      },
+      {
+        "path": "seg027.ts",
+        "size_bytes": 1033436,
+        "sha256": "6c45717e26fd64d6f388dc5a6c7f273512b7eba6c8a7f1baebbf3e4f2339ce95"
+      },
+      {
+        "path": "seg028.ts",
+        "size_bytes": 1032120,
+        "sha256": "437b624e792bf0dfe9d7545bb4f16f74ea6d8d99d368134044519c23db484e75"
+      },
+      {
+        "path": "seg029.ts",
+        "size_bytes": 1035316,
+        "sha256": "a00344bd58a36229ec39fb1df03577672dfe5938e64207957ae4603c44b81619"
+      }
+    ]
+  },
+  "b": {
+    "id": "b",
+    "title": "Орбита",
+    "origin_uri": "origin://b",
+    "duration_seconds": 60,
+    "profile": "hls-720p",
+    "files": [
+      {
+        "path": "index.m3u8",
+        "size_bytes": 981,
+        "sha256": "ea01579dccd0e8bdf0fd4146ef59c298f97af7fbcddae2bd2d8be79fe1998c81"
+      },
+      {
+        "path": "seg000.ts",
+        "size_bytes": 978916,
+        "sha256": "113bd15076b07d8584f4145be31b2f3430822c96e9758659a9f27282f36f1101"
+      },
+      {
+        "path": "seg001.ts",
+        "size_bytes": 1032120,
+        "sha256": "bbab368c328cd33bd56dfe520e84e799351e48f38cc75b0ced8fcca2ae7a196f"
+      },
+      {
+        "path": "seg002.ts",
+        "size_bytes": 1027984,
+        "sha256": "35ab493bd61ed5ba5e8867aeacabe65fdb3a59adbe122d158da42c15376f121e"
+      },
+      {
+        "path": "seg003.ts",
+        "size_bytes": 1030240,
+        "sha256": "9fc6a126b8705b3a460e6191cd96de2b6c752d1bf887b4c9a23857160f88a5be"
+      },
+      {
+        "path": "seg004.ts",
+        "size_bytes": 1045844,
+        "sha256": "b811b7f12aa713323fc026edecf0b5d6ea06687ded13cd61886833063253918d"
+      },
+      {
+        "path": "seg005.ts",
+        "size_bytes": 1026104,
+        "sha256": "2e9e4a1b093bef49fcd0f5cf936768f629e7702883f9b3f79983e6f025c212df"
+      },
+      {
+        "path": "seg006.ts",
+        "size_bytes": 1034752,
+        "sha256": "2a51579f9d382f052781da7ac9e30f62db5189e85c743aa0187692dd595cd41e"
+      },
+      {
+        "path": "seg007.ts",
+        "size_bytes": 1040204,
+        "sha256": "cff57f457ff173c47962d3fc742d882d49f1efdec1f8c268df3fba2944bd3856"
+      },
+      {
+        "path": "seg008.ts",
+        "size_bytes": 1027420,
+        "sha256": "9df2a42ac6713792ddddac2e1a64098b28089ba0302be4fd6258011b90b33537"
+      },
+      {
+        "path": "seg009.ts",
+        "size_bytes": 1017080,
+        "sha256": "337e3295abfaceb11547cf45995b7e9dcebcbdcb567764605d746a4f315e36f8"
+      },
+      {
+        "path": "seg010.ts",
+        "size_bytes": 1034752,
+        "sha256": "7fd7fe952e01effe8bc9bd93f92c393ec7b9c3fc553d3d5be7ebbba0b3ed970e"
+      },
+      {
+        "path": "seg011.ts",
+        "size_bytes": 1035692,
+        "sha256": "49b827d4ae7d3c3180bbd43e50a6c9fff0c20f8d04374d218ffdefafab9a20ab"
+      },
+      {
+        "path": "seg012.ts",
+        "size_bytes": 1029488,
+        "sha256": "6d1f353b19fe429d14041b588f106198aab300b666a7e8541a11111f659ad3e5"
+      },
+      {
+        "path": "seg013.ts",
+        "size_bytes": 1044528,
+        "sha256": "b8290339c4ac0a184813f69feaee7e1c1c6c6555f3c1d00992a032a6294a468e"
+      },
+      {
+        "path": "seg014.ts",
+        "size_bytes": 1051296,
+        "sha256": "5cf515c266faa3ce80ca6e284b53b445f66e5378c5e1412d35a0331ebcdbaea8"
+      },
+      {
+        "path": "seg015.ts",
+        "size_bytes": 1031556,
+        "sha256": "a09e02ed044e98bd0f8f1e9b6f52e4b839f48d3632f94df28bf973becadc8182"
+      },
+      {
+        "path": "seg016.ts",
+        "size_bytes": 1039640,
+        "sha256": "98c430164ec641c065d8c088588c11b50dacfe40b9b95948d97c0025cb6b87b3"
+      },
+      {
+        "path": "seg017.ts",
+        "size_bytes": 1016140,
+        "sha256": "b71f1160e0c6c81633a3d562e7c2bc635971ed01d7554fdecf1fb0ab614d3b8f"
+      },
+      {
+        "path": "seg018.ts",
+        "size_bytes": 997904,
+        "sha256": "833b1e055d25bc32e7d85c35e0a79204aa50e433ac77300168bafe68a45b3ae7"
+      },
+      {
+        "path": "seg019.ts",
+        "size_bytes": 1033060,
+        "sha256": "3c48b282785be857d0627f7d2d8015f9777bac2f3dff1d12bdb63bbcbb8ddf99"
+      },
+      {
+        "path": "seg020.ts",
+        "size_bytes": 1018584,
+        "sha256": "846096e56734e99e4e267234ec70020e627cabdf9590deb3d1d4c47af51682e9"
+      },
+      {
+        "path": "seg021.ts",
+        "size_bytes": 1032120,
+        "sha256": "d72e42b0f998233a00e40fc000b36e72691b3a5a5a928e5e7efbef4690281a6c"
+      },
+      {
+        "path": "seg022.ts",
+        "size_bytes": 1043212,
+        "sha256": "2f7e1c33ef2536204f77f6517add5a1b4ef139b5af77352e149e8b6d3a508d19"
+      },
+      {
+        "path": "seg023.ts",
+        "size_bytes": 1046784,
+        "sha256": "91c494ff066be53b917c056cbbb13bd145dd6b740f2d103495b63c19260f0768"
+      },
+      {
+        "path": "seg024.ts",
+        "size_bytes": 1019900,
+        "sha256": "6deca1b2d58f6208c6768464b4decf90e8a2a9628f8e127edac0f3d267706c80"
+      },
+      {
+        "path": "seg025.ts",
+        "size_bytes": 1027420,
+        "sha256": "3debac96102659df70c8ecaa1e06253e8c5e2ccfbaf912654e45ebe9f6b47101"
+      },
+      {
+        "path": "seg026.ts",
+        "size_bytes": 1020276,
+        "sha256": "1d37af147d518531af90df9ff1bd6831ff18ba9c3101bfa01d8e93fa643d9a7d"
+      },
+      {
+        "path": "seg027.ts",
+        "size_bytes": 1017268,
+        "sha256": "7a951e64ada8c9a715afd7e37086593ef555ca1fff79df008b420432d7b42bcc"
+      },
+      {
+        "path": "seg028.ts",
+        "size_bytes": 1039828,
+        "sha256": "e2f4683ff2de76768301cbc5ab4e72aa1479ea581d1886975f2e185669649409"
+      },
+      {
+        "path": "seg029.ts",
+        "size_bytes": 1058252,
+        "sha256": "f91fd7731906bd0523fbc6712dcd2a7516855d7835b1fca83a08856348d79785"
+      }
+    ]
+  },
+  "c": {
+    "id": "c",
+    "title": "Прибой",
+    "origin_uri": "origin://c",
+    "duration_seconds": 60,
+    "profile": "hls-720p",
+    "files": [
+      {
+        "path": "index.m3u8",
+        "size_bytes": 981,
+        "sha256": "ea01579dccd0e8bdf0fd4146ef59c298f97af7fbcddae2bd2d8be79fe1998c81"
+      },
+      {
+        "path": "seg000.ts",
+        "size_bytes": 1099800,
+        "sha256": "2c4320c43d579114ef02e94ad95ae5091704ac04dedd86a0fa5842efa15c9ec2"
+      },
+      {
+        "path": "seg001.ts",
+        "size_bytes": 1054304,
+        "sha256": "ee7d7d2c0c469484f6b2983e3963e0ec80b9bd62b3be8bda618bcedab0100d7d"
+      },
+      {
+        "path": "seg002.ts",
+        "size_bytes": 1046784,
+        "sha256": "038de97429c34bcebb1ca1246f722e8473e242adc9585ba6d9352ec7179b4d30"
+      },
+      {
+        "path": "seg003.ts",
+        "size_bytes": 1045468,
+        "sha256": "eda5b7b1a60b849d80d72b33e56b97408ab77432d6735b76d79c3a9ad4174186"
+      },
+      {
+        "path": "seg004.ts",
+        "size_bytes": 1044904,
+        "sha256": "c970115894a32805fb8b0b2b8c347401a885523c9898ead86ff5c983cfe68b05"
+      },
+      {
+        "path": "seg005.ts",
+        "size_bytes": 1046408,
+        "sha256": "1daa30fff18db43c5f275dec7cac6c95395938097c005ee44d8f7e8fc38c9c64"
+      },
+      {
+        "path": "seg006.ts",
+        "size_bytes": 1042460,
+        "sha256": "d0ad49972ae527ec1810663c58d055deb87d1970adbbe2a9076946ae97ae6129"
+      },
+      {
+        "path": "seg007.ts",
+        "size_bytes": 1035316,
+        "sha256": "67fb7ef691387ee8e779c4fbd612f3e3b38244eb3b0ac7b7bf6e72f4c3ba7d87"
+      },
+      {
+        "path": "seg008.ts",
+        "size_bytes": 1032496,
+        "sha256": "991babf11b92b49cfa6eff70a979970c79b4bd23b36d1f90fb80ec9f95685e99"
+      },
+      {
+        "path": "seg009.ts",
+        "size_bytes": 1030428,
+        "sha256": "4278dc2661d5bbae5f715d08ca56a71071b93f723807e1beb8e9a3d8de7f838f"
+      },
+      {
+        "path": "seg010.ts",
+        "size_bytes": 1031932,
+        "sha256": "4041b5ae5fbf626fa7fbc734f55de1692bcbf1d0e03abdd00c43f13c436ac7f8"
+      },
+      {
+        "path": "seg011.ts",
+        "size_bytes": 1031368,
+        "sha256": "3b357b3f39274add1bdd3914a8bb34fa62c22ec389e6d5c4ccd83d2d7221d6e7"
+      },
+      {
+        "path": "seg012.ts",
+        "size_bytes": 1029112,
+        "sha256": "9b04e9d5c52dc1938d50595b3c410114aecf4f121c5bb7c6f9b1dc8bb03d8371"
+      },
+      {
+        "path": "seg013.ts",
+        "size_bytes": 1026480,
+        "sha256": "3a2f3defb3e502350cfd28e362f60f00f532a0f11fd1b553162d4009a84aa1c1"
+      },
+      {
+        "path": "seg014.ts",
+        "size_bytes": 1030052,
+        "sha256": "69fe087964818dba8c0a63bb1825939545e52d34ad93773b2bcc1fc4b679517b"
+      },
+      {
+        "path": "seg015.ts",
+        "size_bytes": 1026856,
+        "sha256": "50d62b32a196013176b57532eb1156e47c4356077a8afb828bccc46c10b0cde9"
+      },
+      {
+        "path": "seg016.ts",
+        "size_bytes": 1028360,
+        "sha256": "3d4fe1d57ac54f7391a835ec4871f84ab914f473f183854f1a2f4a938582fb53"
+      },
+      {
+        "path": "seg017.ts",
+        "size_bytes": 1027608,
+        "sha256": "808cef4f26569697f96dcab9f7921a51123b468aab637062350804f84c120773"
+      },
+      {
+        "path": "seg018.ts",
+        "size_bytes": 1029864,
+        "sha256": "1f9de58d98bc0f79d7b6e77cb7245a43c0b4df53c6c9f0d9efb59a09f42c458b"
+      },
+      {
+        "path": "seg019.ts",
+        "size_bytes": 1028548,
+        "sha256": "4b8b36ccb43e1cdfbb3ac4444e409e6a84cdbe0b1a58b2dfc2a56fdbf9856956"
+      },
+      {
+        "path": "seg020.ts",
+        "size_bytes": 1028548,
+        "sha256": "ded1fa2f8380ed7fdb263b10188f9ee34bce4f92aa55e54c6b102ff729a97352"
+      },
+      {
+        "path": "seg021.ts",
+        "size_bytes": 1030804,
+        "sha256": "0ff10f5161477b8149e20a02577ff3180b91321a8f1c07c317d6693520ec3796"
+      },
+      {
+        "path": "seg022.ts",
+        "size_bytes": 1031744,
+        "sha256": "79562fc5e6d03afd6a753317114502f685256124a49db85efea8d8610ee10e9c"
+      },
+      {
+        "path": "seg023.ts",
+        "size_bytes": 1031932,
+        "sha256": "77e31cc8e8e592e35ddab9768445a1cd06e85276276f3216bd3009951e2302ef"
+      },
+      {
+        "path": "seg024.ts",
+        "size_bytes": 1030992,
+        "sha256": "e0ee718f4600946004bd86971305fb1af1f8da8b24224d434e4ef93954e927ca"
+      },
+      {
+        "path": "seg025.ts",
+        "size_bytes": 1030616,
+        "sha256": "3404340f007459f930622f2dcbdba755983b7ea09566d55dc1ce8d011833c29f"
+      },
+      {
+        "path": "seg026.ts",
+        "size_bytes": 1030992,
+        "sha256": "de165ece6e1747871a2dfe0da055f31c1216db08306f078181f7082c06db95d2"
+      },
+      {
+        "path": "seg027.ts",
+        "size_bytes": 1027984,
+        "sha256": "a431887250c031e4f1993d13fa8456d436cab0623d614e0c20278db2bd295193"
+      },
+      {
+        "path": "seg028.ts",
+        "size_bytes": 1027044,
+        "sha256": "07287912ddfaac21de316aced469d0ac1f7e4133fed2fd9eed82420dd3a2f365"
+      },
+      {
+        "path": "seg029.ts",
+        "size_bytes": 1025164,
+        "sha256": "3d0ea9f716bf1daeb209fcae66972a61aa908bf1fc9d14c493dbe1a9c2fe44c7"
+      }
+    ]
+  }
+}
