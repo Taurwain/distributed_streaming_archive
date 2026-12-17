@@ -41,3 +41,16 @@ func TestSession(t *testing.T) {
 	}
 	t.Fatal("no receipt")
 }
+
+func TestReceipt(t *testing.T) {
+	const id = "replay-0000111122223333"
+	for suffix, valid := range map[string]bool{
+		"COLD 20s": true, "WARMING 19s": true, "HOT 20s": true, "COLD 11s": false,
+		"ERROR 20s": false, "COLD 22": false, "COLD 23s": false, "COLD 20s extra": false,
+	} {
+		got, err := parseReceipt([]byte(id + " " + suffix + "\n"))
+		if (err == nil) != valid || (valid && got != id) {
+			t.Errorf("wrong result for %q: %v %v", suffix, got, err)
+		}
+	}
+}

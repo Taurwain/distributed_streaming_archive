@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -39,10 +40,10 @@ func (d *demo) run() {
 	defer d.mu.Unlock()
 	if err != nil {
 		log.Print(err)
-		d.last = status{State: "error"}
+		d.last.State = "error"
 		return
 	}
-	d.last = status{State: "ready", ID: id}
+	d.last.State, d.last.ID = "ready", id
 }
 
 func (d *demo) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -114,11 +115,26 @@ func publish(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	return parseReceipt(out)
+}
+
+func parseReceipt(out []byte) (string, error) {
 	fields := strings.Fields(string(out))
-	if len(fields) != 3 || !receipt.MatchString(fields[0]) || fields[1] != "COLD" {
+	if len(fields) != 3 || !receipt.MatchString(fields[0]) || !strings.HasSuffix(fields[2], "s") {
 		return "", fmt.Errorf("invalid session receipt")
 	}
-	return fields[0], nil
+	// Inspect the saved duration, not just the requested duration. Playback may
+	// already have started by the time the script reads the registration.
+	seconds, err := strconv.Atoi(strings.TrimSuffix(fields[2], "s"))
+	if err != nil || seconds < 18 || seconds > 22 {
+		return "", fmt.Errorf("unexpected replay duration %q", fields[2])
+	}
+	switch fields[1] {
+	case "COLD", "WARMING", "HOT", "COOLING":
+		return fields[0], nil
+	default:
+		return "", fmt.Errorf("unexpected recording state %q", fields[1])
+	}
 }
 
 func main() {

@@ -91,7 +91,8 @@ func catalog(ctx context.Context, client *http.Client, id, key string, metadata 
 	if c.ID != id || c.State == "" || c.Duration <= 0 {
 		return c, errors.New("unexpected Control response")
 	}
-	if (method == "GET" || resp.StatusCode == 201) && c.State != "COLD" {
+	// A viewer can warm the recording before the receipt is checked via GET.
+	if resp.StatusCode == 201 && c.State != "COLD" {
 		return c, fmt.Errorf("expected COLD, got %s", c.State)
 	}
 	return c, nil

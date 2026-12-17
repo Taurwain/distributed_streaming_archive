@@ -180,7 +180,7 @@ func TestCatalog(t *testing.T) {
 		write, ok bool
 	}{
 		{201, "COLD", true, true}, {200, "HOT", true, true}, {200, "COLD", false, true},
-		{200, "HOT", false, false}, {201, "HOT", true, false}, {409, "COLD", true, false}, {307, "COLD", true, false},
+		{200, "HOT", false, true}, {200, "WARMING", false, true}, {201, "HOT", true, false}, {409, "COLD", true, false}, {307, "COLD", true, false},
 	} {
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if tc.write {
