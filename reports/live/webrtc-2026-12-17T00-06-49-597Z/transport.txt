@@ -1,0 +1,4 @@
+2026/12/17 07:06:49 INF [WebRTC] started with listeners on 127.0.0.1:18889 (TCP/HTTP), 127.0.0.1:18189 (UDP/ICE)
+2026/12/17 07:06:50 INF [WebRTC] [session 4f4506d4] peer connection established, local candidate: host/udp/127.0.0.1/18189, remote candidate: prflx/udp/127.0.0.1/45961
+2026/12/17 07:06:50 INF [WebRTC] [session 4f4506d4] is reading from path 'live', 1 track (H264)
+2026/12/17 07:07:06 INF shutting down gracefully

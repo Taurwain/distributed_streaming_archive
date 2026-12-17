@@ -1,0 +1,27 @@
+{"id":"b","viewers":30,"requests":0,"errors":0,"remaining_seconds":90}
+Before loss: HOT 3 3
+Prometheus PAUSED
+{"id":"b","viewers":0,"requests":5,"errors":0,"remaining_seconds":0}
+Outage +0s: HOT 3 3
+Outage +5s: HOT 3 3
+Outage +10s: HOT 3 3
+Outage +15s: HOT 3 3
+Outage +20s: HOT 3 3
+Outage +25s: HOT 3 3
+Outage +30s: HOT 3 3
+Outage +35s: HOT 3 3
+Outage +40s: HOT 3 3
+Outage +45s: HOT 3 3
+Outage +51s: HOT 3 3
+Outage +56s: HOT 3 3
+Outage +61s: HOT 3 3
+Outage +66s: HOT 3 3
+Outage +71s: HOT 3 3
+Outage +76s: HOT 3 3
+Outage +81s: HOT 3 3
+Outage +86s: HOT 3 3
+NAME         REFERENCE               TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+delivery-b   Deployment/delivery-b   <unknown>/5 (avg)   1         3         3          3m56s
+Waiting for deployment "prom" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prom" successfully rolled out
+PASS  Three replicas retained during observation loss beyond idle timeout; cooled after recovery.

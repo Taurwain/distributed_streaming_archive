@@ -1,0 +1,47 @@
+{
+  "protocol": "WHEP",
+  "source": "loopback RTMP pull",
+  "seconds": 15,
+  "chromium": "153.0.8010.12",
+  "transport": {
+    "state": "connected",
+    "protocol": "udp",
+    "loopback": true,
+    "bytes": 8126317
+  },
+  "events": [
+    {
+      "type": "waiting",
+      "ms": 58.60000000009313,
+      "currentTime": 0
+    },
+    {
+      "type": "playing",
+      "ms": 897.5,
+      "currentTime": 0
+    }
+  ],
+  "errors": [],
+  "startEpochMs": 1797466010437.5,
+  "startupMs": 896.9999999998138,
+  "playMs": 15004.500000000186,
+  "stallMs": 0,
+  "dropped": 2,
+  "total": 452,
+  "clockStart": -0.5,
+  "clockEnd": -0.10009765625,
+  "width": 1280,
+  "height": 720,
+  "fatal": false,
+  "frames": 428,
+  "validFrames": 428,
+  "minMs": 28.7,
+  "p50Ms": 47.4,
+  "p95Ms": 165.5,
+  "maxMs": 210.7,
+  "stallPct": 0,
+  "maxGapMs": 116.6,
+  "gapsOver250": 0,
+  "integrity": "pass",
+  "experimental500ms": "pass"
+}

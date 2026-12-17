@@ -1,0 +1,2 @@
+{"t": 0.0, "phase": "prepare", "state": "COLD", "ready": 0, "desired": 0, "rps": 0, "pods": {}}
+{"t": 2.04, "phase": "prepare", "state": "WARMING", "ready": 0, "desired": 1, "rps": 0, "pods": {}}

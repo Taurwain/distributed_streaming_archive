@@ -105,9 +105,10 @@
     </div>
     <section class="panel load">
       <div class="heading">
-        <h2><svg><use href="#i-users"/></svg>Тест нагрузки</h2>
+        <h2><svg><use href="#i-users"/></svg><span id="loadTitle">Тест нагрузки</span></h2>
         <span id="remaining" class="tag"></span>
       </div>
+      <div id="liveP95" class="reading" hidden><b id="p95">—</b><span>мс</span></div>
       <div id="profile"></div>
       <button id="launch" disabled><svg><use href="#i-bolt"/></svg><span>Запустить нагрузку</span></button>
       <div id="loadError" role="alert" hidden></div>

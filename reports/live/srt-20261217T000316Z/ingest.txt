@@ -1,0 +1,11 @@
+2026/12/17 07:03:22 INF [SRT] [conn 127.0.0.1:51807] opened
+2026/12/17 07:03:22 INF [path live-srt] stream is available and online, 1 track (H264)
+2026/12/17 07:03:22 INF [SRT] [conn 127.0.0.1:51807] is publishing to path 'live-srt'
+2026/12/17 07:03:22 INF [HLS] [muxer live-srt] created automatically
+2026/12/17 07:03:22 INF [HLS] [muxer live-srt] is converting into HLS, 1 track (H264)
+2026/12/17 07:03:22 WAR [HLS] [muxer live-srt] part duration changed from 200ms to 2.767s - this will cause an error in iOS clients
+2026/12/17 07:03:23 WAR [HLS] [muxer live-srt] segment duration changed from 1s to 4s - this will cause an error in iOS clients
+2026/12/17 07:03:26 INF [HLS] [session fa960bf5] is reading from muxer 'live-srt'
+2026/12/17 07:03:30 WAR [HLS] [muxer live-srt] part duration changed from 2.767s to 200ms - this will cause an error in iOS clients
+2026/12/17 07:03:33 INF [SRT] [conn 127.0.0.1:51807] closed: EOF
+2026/12/17 07:03:33 INF [HLS] [muxer live-srt] destroyed: terminated

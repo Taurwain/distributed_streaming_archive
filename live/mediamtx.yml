@@ -1,0 +1,23 @@
+logLevel: info
+rtsp: false
+srt: true
+srtAddress: 127.0.0.1:18890
+moq: false
+webrtc: false
+rtmp: true
+rtmpAddress: 127.0.0.1:11935
+hls: true
+hlsAddress: 127.0.0.1:18888
+hlsAllowOrigins: ["http://127.0.0.1:18080", "http://localhost:18080", "http://127.0.0.1:18888"]
+hlsAlwaysRemux: true
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+paths:
+  live:
+    source: publisher
+    overridePublisher: false
+  live-srt:
+    source: publisher
+    overridePublisher: false

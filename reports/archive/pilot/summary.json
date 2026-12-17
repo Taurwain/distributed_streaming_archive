@@ -1,0 +1,34 @@
+{
+  "prepare_codes": [
+    202,
+    202,
+    202,
+    202,
+    202,
+    202,
+    202,
+    202,
+    202,
+    202
+  ],
+  "warm_s": 3.878,
+  "segments": 900,
+  "p95_ms": 16.81,
+  "errors_pct": 0.0,
+  "peak_start_s": 14.05,
+  "peak_end_s": 74.0,
+  "up_s": 22.89,
+  "down_s": 36.88,
+  "max_ready": 3,
+  "before": {
+    "delivery-b-6d6568f789-qlpht": {
+      "delivery_segments_total": 6,
+      "delivery_bytes_total": 6095982
+    }
+  },
+  "new_pod_bytes": {
+    "delivery-b-6d6568f789-m8bqn": 193480012,
+    "delivery-b-6d6568f789-wcxhz": 208226544
+  },
+  "final_state": "COLD"
+}

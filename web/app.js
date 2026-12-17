@@ -136,6 +136,55 @@ for (let i=0; i<3; i++) {
   $("pods").append(box);
 }
 
+// Read the 48-bit timestamp and CRC-16 written by live/telemetry.py.
+// Sample a frame at most four times a second. Drop stale samples during stalls.
+function liveClock() {
+  if (!video.requestVideoFrameCallback) return () => null;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1152;
+  canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  function decode() {
+    ctx.drawImage(video, 64, 643, 1152, 1, 0, 0, 1152, 1);
+    const pixels = ctx.getImageData(0, 0, 1152, 1).data;
+    let ms = 0, crc = 65535, checksum = 0;
+    for (let i = 0; i < 64; i++) {
+      const green = pixels[4 * (18 * i + 7) + 1];
+      if (green > 104 && green < 192) return null;
+      const bit = Number(green >= 192);
+      if (i < 48) {
+        ms = ms * 2 + bit;
+        const feedback = (crc >> 15) ^ bit;
+        crc = ((crc << 1) & 65535) ^ (feedback ? 0x1021 : 0);
+      } else {
+        checksum = checksum * 2 + bit;
+      }
+    }
+    return checksum === crc ? ms : null;
+  }
+
+  let last = -Infinity, latency = null;
+  function observe(now, frame) {
+    if (selected === "live" && now - last >= 250 && video.videoWidth === 1280 && video.videoHeight === 720) {
+      try {
+        const stamp = decode();
+        const delay = performance.timeOrigin + frame.expectedDisplayTime - stamp;
+        latency = stamp && delay >= 0 && delay < 60000 ? Math.round(delay) : null;
+      } catch {
+        // Browsers without origin-clean canvas access can still play the video.
+        latency = null;
+      }
+      last = now;
+    }
+    video.requestVideoFrameCallback(observe);
+  }
+  video.addEventListener("emptied", () => { latency = null; });
+  video.requestVideoFrameCallback(observe);
+  return () => !video.paused && performance.now() - last < 1200 ? latency : null;
+}
+const liveLatency = liveClock();
+
 function liveBuffer() {
   if (!video.readyState) return null;
   const ranges = video.buffered;
@@ -149,9 +198,9 @@ function liveBuffer() {
 function renderStats() {
   const direct = selected === "live";
   const item = connected ? selectedCard() : null;
-  const rate = direct ? liveBuffer() : item?.rps;
-  $("metricTitle").textContent = direct ? "Буфер видео" : "Запросы сегментов";
-  $("unit").textContent = direct ? "с" : "запр/с";
+  const rate = direct ? liveLatency() : item?.rps;
+  $("metricTitle").textContent = direct ? "Задержка по метке" : "Запросы сегментов";
+  $("unit").textContent = direct ? "мс" : "запр/с";
   $("rate").textContent = valid(rate) ? rate.toLocaleString("ru",{maximumFractionDigits:2}) : "—";
   $("podsTitle").textContent = direct ? "Кадры видео" : "Реплики";
   $("mode").hidden = !item?.mode;
@@ -181,6 +230,10 @@ function renderLoad() {
   const running = load?.viewers > 0;
   const stop = running || pending;
   const button = $("launch");
+  const showLive = selected === "live" && !stop;
+  button.hidden = showLive;
+  $("liveP95").hidden = !showLive;
+  $("loadTitle").textContent = showLive ? "Задержка p95" : "Тест нагрузки";
   button.disabled = sending || (!stop && (!load || !connected || !selectedCard()));
   button.classList.toggle("stop", Boolean(stop));
   button.querySelector("use").setAttribute("href", stop ? "#i-stop" : "#i-bolt");
@@ -197,6 +250,14 @@ function renderLoad() {
   } else if (running) {
     line.textContent = titleOf(load.id) + " · " + load.viewers + " зр.";
     detail.textContent = "Запросы: " + load.requests + " · Ошибки: " + load.errors;
+  } else if (showLive) {
+    const values = (history.get("live") || []).map(p => p.value).filter(valid).sort((a,b) => a-b);
+    $("remaining").textContent = "60 с";
+    $("p95").textContent = values[Math.ceil(values.length * .95)-1] ?? "—";
+    $("liveP95").title = "По одной выборке в секунду за последнюю минуту. Выборок: " + values.length;
+    const buffer = liveBuffer();
+    line.textContent = "LL-HLS · " + (valid(buffer) ? "буфер " + buffer.toLocaleString("ru", {maximumFractionDigits:2}) + " с" : "прямой эфир");
+    detail.textContent = "Метка кадра → плеер, без камеры";
   } else if (!load || !connected) {
     line.textContent = "Нет данных";
   } else if (!selectedCard()) {
@@ -273,5 +334,5 @@ async function fetchLoad() {
 fetchCatalog();
 fetchLoad();
 setInterval(() => {
-  if (selected === "live") { sample("live",liveBuffer()); renderStats(); }
+  if (selected === "live") { sample("live",liveLatency()); renderStats(); }
 },1000);

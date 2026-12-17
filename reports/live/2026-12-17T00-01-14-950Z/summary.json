@@ -1,0 +1,62 @@
+{
+  "config": {
+    "created": "2026-12-17T00:01:14.950Z",
+    "stream": "http://127.0.0.1:18888/live/index.m3u8",
+    "origin": "http://127.0.0.1:18080",
+    "profile": {
+      "lowLatencyMode": true
+    },
+    "seconds": 5,
+    "repeats": 1,
+    "playwright": "1.64.1",
+    "hlsSha256": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07",
+    "configSha256": "f5e5b8204e51250fd9543a10accee578692c82ffdd6290a7c58a134f9a0ea600",
+    "generatorSha256": "a4331fcd335ed85f8a166a8c934279c894cf5d50221c9cdbdcd59079a883493f",
+    "scriptSha256": "a3d55281e4ce33a57f4e0a263ee656eca948c00c671aacb78e2bbf3a171d7197",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mediaMtx": "v1.22.1",
+    "chromium": "153.0.8010.12"
+  },
+  "runs": [
+    {
+      "events": [
+        {
+          "type": "waiting",
+          "ms": 8,
+          "currentTime": 0
+        }
+      ],
+      "errors": [
+        {
+          "ms": 8.899999999906868,
+          "type": "networkError",
+          "detail": "manifestLoadError",
+          "fatal": true
+        }
+      ],
+      "startEpochMs": 1797465675245.3,
+      "startupMs": null,
+      "playMs": 0,
+      "stallMs": 0,
+      "dropped": 0,
+      "total": 0,
+      "clockStart": -0.300048828125,
+      "clockEnd": -0.7001953125,
+      "width": 0,
+      "height": 0,
+      "hlsJs": "1.6.13",
+      "fatal": true,
+      "frames": 0,
+      "validFrames": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "stallPct": null,
+      "maxGapMs": 0,
+      "gapsOver250": 0,
+      "integrity": "fail",
+      "pilot": "fail",
+      "partRequests": 0,
+      "networkErrors": []
+    }
+  ]
+}

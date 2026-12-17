@@ -5,11 +5,11 @@ cd "$(dirname "$0")/.."
 export GOTOOLCHAIN=local GOPROXY=off GOTELEMETRY=off
 while IFS= read -r -d '' script; do
     bash -n "$script"
-done < <(find scripts -type f \( -name '*.sh' -o -name af-local \) -print0)
+done < <(find scripts live presentation -type f \( -name '*.sh' -o -name af-local \) -print0)
 python3 - <<'PY'
 import ast, json, tomllib
 from pathlib import Path
-for base in map(Path, ('.af', 'scripts')):
+for base in map(Path, ('.af', 'scripts', 'live', 'presentation')):
     for path in base.rglob('*'):
         if path.suffix == '.py':
             ast.parse(path.read_text(), filename=str(path))
@@ -26,6 +26,10 @@ for package in catalog['packages'].values():
     if worker.exists() and tomllib.loads(worker.read_text())['runner']['kind'] != 'command':
         raise SystemExit(f'Expected a local command in {worker}')
 PY
+if command -v node >/dev/null; then
+    for script in live/*.cjs; do node --check "$script"; done
+    for script in web/*.js; do node --input-type=module --check < "$script"; done
+fi
 modules=0
 while IFS= read -r -d '' mod; do
     ((modules+=1))

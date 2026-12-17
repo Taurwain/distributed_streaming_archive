@@ -1,0 +1,2 @@
+{"id":"b","viewers":30,"requests":0,"errors":0,"remaining_seconds":90}
+Before loss: HOT 3 3

@@ -1,0 +1,3 @@
+ready http://127.0.0.1:18888/live/index.m3u8
+PASS  catalog, auth, invalid path, idempotency, ID conflict
+PASS  C  manifest + first and last segment SHA-256

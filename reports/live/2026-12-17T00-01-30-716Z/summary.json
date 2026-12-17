@@ -1,0 +1,72 @@
+{
+  "config": {
+    "created": "2026-12-17T00:01:30.716Z",
+    "stream": "http://127.0.0.1:18888/live/index.m3u8",
+    "origin": "http://127.0.0.1:18080",
+    "profile": {
+      "lowLatencyMode": true
+    },
+    "seconds": 5,
+    "repeats": 1,
+    "playwright": "1.64.1",
+    "hlsSha256": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07",
+    "configSha256": "f5e5b8204e51250fd9543a10accee578692c82ffdd6290a7c58a134f9a0ea600",
+    "generatorSha256": "a4331fcd335ed85f8a166a8c934279c894cf5d50221c9cdbdcd59079a883493f",
+    "scriptSha256": "a3d55281e4ce33a57f4e0a263ee656eca948c00c671aacb78e2bbf3a171d7197",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mediaMtx": "v1.22.1",
+    "chromium": "153.0.8010.12"
+  },
+  "runs": [
+    {
+      "events": [
+        {
+          "type": "waiting",
+          "ms": 8,
+          "currentTime": 0
+        },
+        {
+          "type": "seeking",
+          "ms": 74,
+          "currentTime": 7.102699
+        },
+        {
+          "type": "seeked",
+          "ms": 84.5,
+          "currentTime": 7.103009
+        },
+        {
+          "type": "playing",
+          "ms": 84.89999999990687,
+          "currentTime": 7.103345
+        }
+      ],
+      "errors": [],
+      "startEpochMs": 1797465690993.5,
+      "startupMs": 84.50000000009314,
+      "playMs": 5023.499999999907,
+      "stallMs": 0,
+      "dropped": 0,
+      "total": 155,
+      "clockStart": -0.5,
+      "clockEnd": -0.7001953125,
+      "width": 1280,
+      "height": 720,
+      "hlsJs": "1.6.13",
+      "fatal": false,
+      "frames": 151,
+      "validFrames": 151,
+      "minMs": 710.8,
+      "p50Ms": 712.1,
+      "p95Ms": 712.5,
+      "maxMs": 713,
+      "stallPct": 0,
+      "maxGapMs": 65.9,
+      "gapsOver250": 0,
+      "integrity": "pass",
+      "pilot": "pass",
+      "partRequests": 29,
+      "networkErrors": []
+    }
+  ]
+}

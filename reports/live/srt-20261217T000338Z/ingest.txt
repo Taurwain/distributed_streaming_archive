@@ -1,0 +1,8 @@
+2026/12/17 07:03:39 INF [SRT] [conn 127.0.0.1:45233] opened
+2026/12/17 07:03:39 INF [path live-srt] stream is available and online, 1 track (H264)
+2026/12/17 07:03:39 INF [SRT] [conn 127.0.0.1:45233] is publishing to path 'live-srt'
+2026/12/17 07:03:39 INF [HLS] [muxer live-srt] created automatically
+2026/12/17 07:03:39 INF [HLS] [muxer live-srt] is converting into HLS, 1 track (H264)
+2026/12/17 07:03:44 INF [HLS] [session 65619ff3] is reading from muxer 'live-srt'
+2026/12/17 07:03:51 INF [HLS] [muxer live-srt] destroyed: terminated
+2026/12/17 07:03:51 INF [SRT] [conn 127.0.0.1:45233] closed: EOF

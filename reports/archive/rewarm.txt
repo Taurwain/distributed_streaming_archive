@@ -1,0 +1,4 @@
+{"id":"b","title":"Орбита","duration_seconds":60,"state":"COLD","available":false,"playback_url":"","status_url":"/api/videos/b/status","desired":0,"ready":0,"rps":0,"mode":"dynamic","error_code":""}
+{"id":"b","title":"Орбита","duration_seconds":60,"state":"WARMING","available":false,"playback_url":"","status_url":"/api/videos/b/status","desired":0,"ready":0,"rps":0,"mode":"dynamic","error_code":""}
+{'id': 'b', 'title': 'Орбита', 'duration_seconds': 60, 'state': 'HOT', 'available': True, 'playback_url': '/media/b/index.m3u8', 'status_url': '/api/videos/b/status', 'desired': 1, 'ready': 1, 'rps': 0, 'mode': 'dynamic', 'error_code': ''}
+PASS  B  HLS playlist and all 30 segments after cooling and restart

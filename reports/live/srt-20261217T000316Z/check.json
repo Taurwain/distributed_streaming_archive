@@ -1,0 +1,88 @@
+{
+  "live-srt": {
+    "status": "pass",
+    "streamInfo": {
+      "codec_name": "h264",
+      "profile": "Constrained Baseline",
+      "width": 1280,
+      "height": 720,
+      "has_b_frames": 0,
+      "r_frame_rate": "30/1"
+    },
+    "keys": [
+      0,
+      30,
+      60
+    ],
+    "frames": 90,
+    "parts": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "durations": [
+      1,
+      1,
+      1
+    ],
+    "bytes": [
+      499111,
+      502692,
+      498834
+    ],
+    "bitrateBps": 4001699
+  },
+  "live": {
+    "status": "pass",
+    "streamInfo": {
+      "codec_name": "h264",
+      "profile": "Constrained Baseline",
+      "width": 1280,
+      "height": 720,
+      "has_b_frames": 0,
+      "r_frame_rate": "30/1"
+    },
+    "keys": [
+      0,
+      30,
+      60
+    ],
+    "frames": 90,
+    "parts": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "durations": [
+      1,
+      1,
+      1
+    ],
+    "bytes": [
+      499111,
+      502692,
+      498834
+    ],
+    "bitrateBps": 4001699
+  }
+}

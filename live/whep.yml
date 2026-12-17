@@ -1,0 +1,16 @@
+# Optional, short-lived reader. Does not reload or reconfigure the primary process.
+rtsp: false
+rtmp: false
+srt: false
+moq: false
+hls: false
+webrtc: true
+webrtcAddress: 127.0.0.1:18889
+webrtcAllowOrigins: ["http://127.0.0.1:18889"]
+webrtcLocalUDPAddress: 127.0.0.1:18189
+webrtcIPsFromInterfaces: false
+webrtcAdditionalHosts: ["127.0.0.1"]
+webrtcICEServers2: []
+paths:
+  live:
+    source: rtmp://127.0.0.1:11935/live

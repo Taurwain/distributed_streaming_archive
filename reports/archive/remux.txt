@@ -1,0 +1,14 @@
+ready http://127.0.0.1:18888/live/index.m3u8
+index.m3u8: OK
+seg000.ts: OK
+seg001.ts: OK
+seg002.ts: OK
+seg003.ts: OK
+seg004.ts: OK
+seg005.ts: OK
+seg006.ts: OK
+seg007.ts: OK
+seg008.ts: OK
+seg009.ts: OK
+recording.mp4: OK
+Replay: .local/replay-pilot/index.m3u8

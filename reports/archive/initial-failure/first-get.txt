@@ -1,0 +1,11 @@
+0.0 prepare COLD 0 0
+2.04 prepare WARMING 0 0
+Traceback (most recent call last):
+  File "~/vlass/scripts/pilot.py", line 117, in <module>
+    assert b"#EXTM3U" in get(f"/media/{vid}/index.m3u8")[1]
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/vlass/scripts/pilot.py", line 40, in get
+    with opener.open(urllib.request.Request(BASE + path, method=method), timeout=5) as r:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+The first GET /media/a/index.m3u8 returned HTTP 503 after HOT and succeeded 8s later. This attempt was aborted before load. Subsequent builds probe the Service before HOT.

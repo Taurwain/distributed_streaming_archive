@@ -1,0 +1,299 @@
+{
+  "config": {
+    "created": "2026-12-17T00:02:10.794Z",
+    "stream": "http://127.0.0.1:18888/live/index.m3u8",
+    "origin": "http://127.0.0.1:18080",
+    "profile": {
+      "lowLatencyMode": true
+    },
+    "seconds": 45,
+    "repeats": 3,
+    "harnessSha256": "46f90cd851b710a45c396bcc1143fa9e1b353d0400728f983b3e1cc73a1503ef",
+    "probeSha256": "55502ae51426619fac5b886b76ab5909b7f58e008c3bdfbff1a3bf5ab43c11c5",
+    "playwright": "1.64.1",
+    "hlsSha256": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07",
+    "configSha256": "f5e5b8204e51250fd9543a10accee578692c82ffdd6290a7c58a134f9a0ea600",
+    "generatorSha256": "a4331fcd335ed85f8a166a8c934279c894cf5d50221c9cdbdcd59079a883493f",
+    "scriptSha256": "a3d55281e4ce33a57f4e0a263ee656eca948c00c671aacb78e2bbf3a171d7197",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mediaMtx": "v1.22.1",
+    "chromium": "153.0.8010.12"
+  },
+  "runs": [
+    {
+      "events": [
+        {
+          "type": "waiting",
+          "ms": 7.2999999998137355,
+          "currentTime": 0
+        },
+        {
+          "type": "seeking",
+          "ms": 54.700000000186265,
+          "currentTime": 6.5026
+        },
+        {
+          "type": "seeked",
+          "ms": 75.60000000009313,
+          "currentTime": 6.503225
+        },
+        {
+          "type": "playing",
+          "ms": 76,
+          "currentTime": 6.503581
+        }
+      ],
+      "errors": [],
+      "startEpochMs": 1797465731328.1,
+      "startupMs": 97.5,
+      "playMs": 45021.799999999814,
+      "stallMs": 0,
+      "dropped": 0,
+      "total": 1356,
+      "clockStart": -0.10009765625,
+      "clockEnd": -0.60009765625,
+      "width": 1280,
+      "height": 720,
+      "hlsJs": "1.6.13",
+      "fatal": false,
+      "frames": 1350,
+      "validFrames": 1350,
+      "minMs": 622.5,
+      "p50Ms": 643,
+      "p95Ms": 644,
+      "maxMs": 644.3,
+      "stallPct": 0,
+      "maxGapMs": 50,
+      "gapsOver250": 0,
+      "integrity": "pass",
+      "pilot": "pass",
+      "partRequests": 230,
+      "networkErrors": [],
+      "media": {
+        "status": "pass",
+        "streamInfo": {
+          "codec_name": "h264",
+          "profile": "Constrained Baseline",
+          "width": 1280,
+          "height": 720,
+          "has_b_frames": 0,
+          "r_frame_rate": "30/1"
+        },
+        "keys": [
+          0,
+          30,
+          60
+        ],
+        "frames": 90,
+        "parts": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "durations": [
+          1,
+          1,
+          1
+        ],
+        "bytes": [
+          498551,
+          499689,
+          502136
+        ],
+        "bitrateBps": 4001003
+      }
+    },
+    {
+      "events": [
+        {
+          "type": "waiting",
+          "ms": 11.599999999627471,
+          "currentTime": 0
+        },
+        {
+          "type": "seeking",
+          "ms": 63.5,
+          "currentTime": 7.3026
+        },
+        {
+          "type": "seeked",
+          "ms": 80.09999999962747,
+          "currentTime": 7.303031
+        },
+        {
+          "type": "playing",
+          "ms": 80.39999999990687,
+          "currentTime": 7.303359
+        }
+      ],
+      "errors": [],
+      "startEpochMs": 1797465777116.7,
+      "startupMs": 106.99999999981372,
+      "playMs": 45021.900000000096,
+      "stallMs": 0,
+      "dropped": 0,
+      "total": 1356,
+      "clockStart": -0.699951171875,
+      "clockEnd": -0.699951171875,
+      "width": 1280,
+      "height": 720,
+      "hlsJs": "1.6.13",
+      "fatal": false,
+      "frames": 1351,
+      "validFrames": 1351,
+      "minMs": 584.9,
+      "p50Ms": 624.4,
+      "p95Ms": 625.4,
+      "maxMs": 625.7,
+      "stallPct": 0,
+      "maxGapMs": 66.7,
+      "gapsOver250": 0,
+      "integrity": "pass",
+      "pilot": "pass",
+      "partRequests": 229,
+      "networkErrors": [],
+      "media": {
+        "status": "pass",
+        "streamInfo": {
+          "codec_name": "h264",
+          "profile": "Constrained Baseline",
+          "width": 1280,
+          "height": 720,
+          "has_b_frames": 0,
+          "r_frame_rate": "30/1"
+        },
+        "keys": [
+          0,
+          30,
+          60
+        ],
+        "frames": 90,
+        "parts": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "durations": [
+          1,
+          1,
+          1
+        ],
+        "bytes": [
+          501321,
+          501403,
+          501533
+        ],
+        "bitrateBps": 4011352
+      }
+    },
+    {
+      "events": [
+        {
+          "type": "waiting",
+          "ms": 8.899999999906868,
+          "currentTime": 0
+        },
+        {
+          "type": "seeking",
+          "ms": 63,
+          "currentTime": 7.1028
+        },
+        {
+          "type": "seeked",
+          "ms": 74.3000000002794,
+          "currentTime": 7.10491
+        },
+        {
+          "type": "playing",
+          "ms": 74.70000000018626,
+          "currentTime": 7.105321
+        }
+      ],
+      "errors": [],
+      "startEpochMs": 1797465822919.5,
+      "startupMs": 102.50000000009311,
+      "playMs": 45013.999999999905,
+      "stallMs": 0,
+      "dropped": 0,
+      "total": 1356,
+      "clockStart": -0.5,
+      "clockEnd": -0.10009765625,
+      "width": 1280,
+      "height": 720,
+      "hlsJs": "1.6.13",
+      "fatal": false,
+      "frames": 1351,
+      "validFrames": 1351,
+      "minMs": 591.4,
+      "p50Ms": 622.7,
+      "p95Ms": 623.7,
+      "maxMs": 623.9,
+      "stallPct": 0,
+      "maxGapMs": 33.5,
+      "gapsOver250": 0,
+      "integrity": "pass",
+      "pilot": "pass",
+      "partRequests": 228,
+      "networkErrors": [],
+      "media": {
+        "status": "pass",
+        "streamInfo": {
+          "codec_name": "h264",
+          "profile": "Constrained Baseline",
+          "width": 1280,
+          "height": 720,
+          "has_b_frames": 0,
+          "r_frame_rate": "30/1"
+        },
+        "keys": [
+          0,
+          30,
+          60
+        ],
+        "frames": 90,
+        "parts": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "durations": [
+          1,
+          1,
+          1
+        ],
+        "bytes": [
+          503181,
+          499573,
+          500280
+        ],
+        "bitrateBps": 4008091
+      }
+    }
+  ]
+}

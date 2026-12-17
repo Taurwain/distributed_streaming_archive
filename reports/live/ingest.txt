@@ -1,0 +1,8 @@
+2026/12/17 07:00:00 INF [RTMP] started with listener on 127.0.0.1:11935 (TCP/RTMP)
+2026/12/17 07:00:00 INF [HLS] started with listener on 127.0.0.1:18888 (TCP/HTTP)
+2026/12/17 07:00:03 INF [RTMP] [conn 127.0.0.1:37372] is publishing to path 'live'
+2026/12/17 07:00:03 INF [HLS] [muxer live] created automatically
+2026/12/17 07:00:03 INF [HLS] [muxer live] is converting into HLS, 1 track (H264)
+2026/12/17 07:03:16 INF [SRT] started with listener on 127.0.0.1:18890 (UDP/SRT)
+2026/12/17 07:03:22 INF [SRT] [conn 127.0.0.1:51807] is publishing to path 'live-srt'
+2026/12/17 07:03:39 INF [SRT] [conn 127.0.0.1:45233] is publishing to path 'live-srt'

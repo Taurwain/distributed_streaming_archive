@@ -1,0 +1,4 @@
+run,status,frames,p50_ms,p95_ms,max_ms,startup_ms,play_ms,stall_pct,max_gap_ms,dropped,part_responses,fmp4_bps
+1,pass,1351,804,805,805.3,136,45006.9,0,49.9,0,229,4008323
+2,pass,1350,768.9,769.9,771.4,105.4,45019.6,0,66.7,0,233,4013221
+3,pass,1351,600.3,601.4,609.8,80.3,45015.1,0,33.5,0,231,4005621
