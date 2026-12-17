@@ -1,0 +1,66 @@
+{
+  "name": "hls1",
+  "seconds": 12,
+  "events": [
+    {
+      "type": "waiting",
+      "ms": 6.200000002980232,
+      "currentTime": 0
+    },
+    {
+      "type": "seeking",
+      "ms": 83.5,
+      "currentTime": 4.0035
+    },
+    {
+      "type": "seeked",
+      "ms": 88.90000000596046,
+      "currentTime": 4.004355
+    },
+    {
+      "type": "playing",
+      "ms": 89.5,
+      "currentTime": 4.004898
+    }
+  ],
+  "errors": [],
+  "startEpochMs": 1797527282154.5,
+  "startupMs": 88.0000000014901,
+  "playMs": 12000.20000000149,
+  "stallMs": 0,
+  "dropped": 0,
+  "total": 364,
+  "clockStart": -0.5,
+  "clockEnd": -0.60009765625,
+  "width": 1280,
+  "height": 720,
+  "hlsJs": "1.6.13",
+  "fatal": false,
+  "frames": 360,
+  "validFrames": 360,
+  "minMs": 3531.4,
+  "p50Ms": 3532.9,
+  "p95Ms": 3533.4,
+  "maxMs": 3533.5,
+  "stallPct": 0,
+  "maxGapMs": 34.3,
+  "gapsOver250": 0,
+  "integrity": "pass",
+  "failures": [],
+  "transport": {
+    "parts": 0,
+    "segments": 15,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "pieces": [],
+    "valid": true
+  },
+  "check": "pass"
+}

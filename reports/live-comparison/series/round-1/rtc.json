@@ -1,0 +1,50 @@
+{
+  "name": "rtc",
+  "seconds": 60,
+  "events": [
+    {
+      "type": "waiting",
+      "ms": 19.399999998509884,
+      "currentTime": 0
+    },
+    {
+      "type": "playing",
+      "ms": 1021.2999999970198,
+      "currentTime": 0
+    }
+  ],
+  "errors": [],
+  "startEpochMs": 1797527370731.7,
+  "startupMs": 1009.1999999970199,
+  "playMs": 60012.30000000298,
+  "stallMs": 0,
+  "dropped": 2,
+  "total": 1801,
+  "clockStart": -0.699951171875,
+  "clockEnd": -0.300048828125,
+  "width": 1280,
+  "height": 720,
+  "fatal": false,
+  "frames": 1783,
+  "validFrames": 1783,
+  "minMs": 21,
+  "p50Ms": 56,
+  "p95Ms": 74.2,
+  "maxMs": 81.5,
+  "stallPct": 0,
+  "maxGapMs": 66.7,
+  "gapsOver250": 0,
+  "integrity": "pass",
+  "failures": [],
+  "transport": {
+    "state": "connected",
+    "protocol": "udp",
+    "bytes": 31089265,
+    "loopback": true,
+    "lost": 0,
+    "codec": "video/H264",
+    "freezes": 0,
+    "valid": true
+  },
+  "check": "pass"
+}

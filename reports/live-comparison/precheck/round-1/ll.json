@@ -1,0 +1,79 @@
+{
+  "name": "ll",
+  "seconds": 12,
+  "events": [
+    {
+      "type": "waiting",
+      "ms": 5.700000002980232,
+      "currentTime": 0
+    },
+    {
+      "type": "seeking",
+      "ms": 84,
+      "currentTime": 6.902899
+    },
+    {
+      "type": "seeked",
+      "ms": 116.39999999850988,
+      "currentTime": 6.903276
+    },
+    {
+      "type": "playing",
+      "ms": 116.80000000447035,
+      "currentTime": 6.903685
+    }
+  ],
+  "errors": [],
+  "startEpochMs": 1797527282155,
+  "startupMs": 116.10000000000002,
+  "playMs": 12005.29999999851,
+  "stallMs": 0,
+  "dropped": 0,
+  "total": 364,
+  "clockStart": -1,
+  "clockEnd": -0.39990234375,
+  "width": 1280,
+  "height": 720,
+  "hlsJs": "1.6.13",
+  "fatal": false,
+  "frames": 357,
+  "validFrames": 357,
+  "minMs": 649.4,
+  "p50Ms": 666.2,
+  "p95Ms": 666.7,
+  "maxMs": 666.8,
+  "stallPct": 0,
+  "maxGapMs": 89.1,
+  "gapsOver250": 0,
+  "integrity": "pass",
+  "failures": [],
+  "transport": {
+    "parts": 67,
+    "segments": 0,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "pieces": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "valid": true
+  },
+  "check": "pass"
+}

@@ -1,0 +1,379 @@
+{
+  "mode": "smoke",
+  "created": "2026-12-17T17:08:01.383Z",
+  "seconds": 12,
+  "count": 1,
+  "env": {
+    "profiles": {
+      "origin": "logLevel: info\nrtsp: false\nsrt: false\nmoq: false\nhls: false\nwebrtc: false\nrtmpAddress: 127.0.0.1:12935\npaths:\n  live:\n    source: publisher\n    overridePublisher: false\n",
+      "rtc": "logLevel: info\nrtsp: false\nsrt: false\nmoq: false\nrtmp: false\nhls: false\nwebrtcAddress: 127.0.0.1:19884\nwebrtcLocalUDPAddress: 127.0.0.1:19189\nwebrtcAllowOrigins: [\"http://127.0.0.1:19884\"]\nwebrtcIPsFromInterfaces: false\nwebrtcAdditionalHosts: [\"127.0.0.1\"]\nwebrtcICEServers2: []\npaths:\n  live:\n    source: rtmp://127.0.0.1:12935/live\n",
+      "hls4": "logLevel: info\nrtsp: false\nsrt: false\nmoq: false\nrtmp: false\nwebrtc: false\nhlsAddress: 127.0.0.1:19881\nhlsAllowOrigins: [\"http://127.0.0.1:19881\"]\nhlsAlwaysRemux: true\nhlsVariant: fmp4\nhlsSegmentCount: 7\nhlsSegmentDuration: 4s\nhlsPartDuration: 200ms\npaths:\n  live:\n    source: rtmp://127.0.0.1:12935/live\n",
+      "hls1": "logLevel: info\nrtsp: false\nsrt: false\nmoq: false\nrtmp: false\nwebrtc: false\nhlsAddress: 127.0.0.1:19882\nhlsAllowOrigins: [\"http://127.0.0.1:19882\"]\nhlsAlwaysRemux: true\nhlsVariant: fmp4\nhlsSegmentCount: 7\nhlsSegmentDuration: 1s\nhlsPartDuration: 200ms\npaths:\n  live:\n    source: rtmp://127.0.0.1:12935/live\n",
+      "ll": "logLevel: info\nrtsp: false\nsrt: false\nmoq: false\nrtmp: false\nwebrtc: false\nhlsAddress: 127.0.0.1:19883\nhlsAllowOrigins: [\"http://127.0.0.1:19883\"]\nhlsAlwaysRemux: true\nhlsVariant: lowLatency\nhlsSegmentCount: 7\nhlsSegmentDuration: 1s\nhlsPartDuration: 200ms\npaths:\n  live:\n    source: rtmp://127.0.0.1:12935/live\n"
+    },
+    "encoder": [
+      "ffmpeg",
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-filter_threads",
+      "1",
+      "-probesize",
+      "32",
+      "-analyzeduration",
+      "0",
+      "-f",
+      "rawvideo",
+      "-pixel_format",
+      "bgr0",
+      "-video_size",
+      "1280x720",
+      "-framerate",
+      "30",
+      "-i",
+      "pipe:0",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "3",
+      "-preset",
+      "veryfast",
+      "-tune",
+      "zerolatency",
+      "-pix_fmt",
+      "yuv420p",
+      "-profile:v",
+      "baseline",
+      "-level",
+      "3.1",
+      "-g",
+      "30",
+      "-keyint_min",
+      "30",
+      "-sc_threshold",
+      "0",
+      "-bf",
+      "0",
+      "-b:v",
+      "4M",
+      "-maxrate",
+      "4M",
+      "-bufsize",
+      "2M",
+      "-flush_packets",
+      "1",
+      "-f",
+      "flv",
+      "-flvflags",
+      "no_duration_filesize",
+      "rtmp://127.0.0.1:12935/live"
+    ],
+    "created_ms": 1797527212106,
+    "fixtureManifests": [
+      "cb3209dfc7792e3864aa6386e33f49c13e8ff57a3f60e6a4c9da349a397a32c9",
+      "a4d6d59bbf71c26f45c1e9b66af0e2c278a81ba97e3f1b3c8412569b514e9d9c",
+      "939aa56132d32df0940b8ac4ca13a6dbad8fac4ec82ec25bc67df255647969b5"
+    ],
+    "sourceCode": "b8e15d05c46c12c3e139ef29fec63e2f4e2119adb29162fdb216938b276873af"
+  },
+  "chromium": "153.0.8010.12",
+  "node": "v26.13.1",
+  "profiles": {
+    "hls4": {
+      "lowLatencyMode": false,
+      "maxBufferLength": 10,
+      "maxMaxBufferLength": 20,
+      "backBufferLength": 20
+    },
+    "hls1": {
+      "lowLatencyMode": false,
+      "maxBufferLength": 10,
+      "maxMaxBufferLength": 20,
+      "backBufferLength": 20
+    },
+    "ll": {
+      "lowLatencyMode": true,
+      "maxBufferLength": 10,
+      "maxMaxBufferLength": 20,
+      "backBufferLength": 20
+    },
+    "rtc": null
+  },
+  "sha256": {
+    "live/compare.cjs": "030a247195e5bd6da77a160857b8db1183231eb8690c128f829a85c1f2513a35",
+    "live/measure.cjs": "864758677c40f97b02dd67e63dc8978b759befe95b58d84011ff68510787c22f",
+    "live/webrtc.cjs": "19ebcd95760d0ddd0dff6ba85c6e34b9cfd9f889f14e36b5ea00a83c7b8f9799",
+    "live/lab.py": "b8e15d05c46c12c3e139ef29fec63e2f4e2119adb29162fdb216938b276873af",
+    ".local/tools/hls.min.js": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07",
+    ".local/live/mediamtx": "dba1aa55962ef70e9bfbed3d4c51cdb2121a289482461a098df48ee1fdc90acf"
+  },
+  "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "mediaMtx": "v1.22.1",
+  "rounds": [
+    [
+      {
+        "name": "hls4",
+        "seconds": 12,
+        "events": [
+          {
+            "type": "waiting",
+            "ms": 3.5,
+            "currentTime": 0
+          },
+          {
+            "type": "seeking",
+            "ms": 93.70000000298023,
+            "currentTime": 16.002699
+          },
+          {
+            "type": "seeked",
+            "ms": 98.80000000447035,
+            "currentTime": 16.003501
+          },
+          {
+            "type": "playing",
+            "ms": 99,
+            "currentTime": 16.003816
+          }
+        ],
+        "errors": [],
+        "startEpochMs": 1797527282152.4,
+        "startupMs": 97.39999999999998,
+        "playMs": 12015.90000000447,
+        "stallMs": 0,
+        "dropped": 0,
+        "total": 366,
+        "clockStart": -0.39990234375,
+        "clockEnd": -0.89990234375,
+        "width": 1280,
+        "height": 720,
+        "hlsJs": "1.6.13",
+        "fatal": false,
+        "frames": 362,
+        "validFrames": 362,
+        "minMs": 13503,
+        "p50Ms": 13549.6,
+        "p95Ms": 13550.1,
+        "maxMs": 13550.2,
+        "stallPct": 0,
+        "maxGapMs": 49.9,
+        "gapsOver250": 0,
+        "integrity": "pass",
+        "failures": [],
+        "transport": {
+          "parts": 0,
+          "segments": 6,
+          "durations": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "pieces": [],
+          "valid": true
+        },
+        "check": "pass"
+      },
+      {
+        "name": "hls1",
+        "seconds": 12,
+        "events": [
+          {
+            "type": "waiting",
+            "ms": 6.200000002980232,
+            "currentTime": 0
+          },
+          {
+            "type": "seeking",
+            "ms": 83.5,
+            "currentTime": 4.0035
+          },
+          {
+            "type": "seeked",
+            "ms": 88.90000000596046,
+            "currentTime": 4.004355
+          },
+          {
+            "type": "playing",
+            "ms": 89.5,
+            "currentTime": 4.004898
+          }
+        ],
+        "errors": [],
+        "startEpochMs": 1797527282154.5,
+        "startupMs": 88.0000000014901,
+        "playMs": 12000.20000000149,
+        "stallMs": 0,
+        "dropped": 0,
+        "total": 364,
+        "clockStart": -0.5,
+        "clockEnd": -0.60009765625,
+        "width": 1280,
+        "height": 720,
+        "hlsJs": "1.6.13",
+        "fatal": false,
+        "frames": 360,
+        "validFrames": 360,
+        "minMs": 3531.4,
+        "p50Ms": 3532.9,
+        "p95Ms": 3533.4,
+        "maxMs": 3533.5,
+        "stallPct": 0,
+        "maxGapMs": 34.3,
+        "gapsOver250": 0,
+        "integrity": "pass",
+        "failures": [],
+        "transport": {
+          "parts": 0,
+          "segments": 15,
+          "durations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "pieces": [],
+          "valid": true
+        },
+        "check": "pass"
+      },
+      {
+        "name": "ll",
+        "seconds": 12,
+        "events": [
+          {
+            "type": "waiting",
+            "ms": 5.700000002980232,
+            "currentTime": 0
+          },
+          {
+            "type": "seeking",
+            "ms": 84,
+            "currentTime": 6.902899
+          },
+          {
+            "type": "seeked",
+            "ms": 116.39999999850988,
+            "currentTime": 6.903276
+          },
+          {
+            "type": "playing",
+            "ms": 116.80000000447035,
+            "currentTime": 6.903685
+          }
+        ],
+        "errors": [],
+        "startEpochMs": 1797527282155,
+        "startupMs": 116.10000000000002,
+        "playMs": 12005.29999999851,
+        "stallMs": 0,
+        "dropped": 0,
+        "total": 364,
+        "clockStart": -1,
+        "clockEnd": -0.39990234375,
+        "width": 1280,
+        "height": 720,
+        "hlsJs": "1.6.13",
+        "fatal": false,
+        "frames": 357,
+        "validFrames": 357,
+        "minMs": 649.4,
+        "p50Ms": 666.2,
+        "p95Ms": 666.7,
+        "maxMs": 666.8,
+        "stallPct": 0,
+        "maxGapMs": 89.1,
+        "gapsOver250": 0,
+        "integrity": "pass",
+        "failures": [],
+        "transport": {
+          "parts": 67,
+          "segments": 0,
+          "durations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "pieces": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "valid": true
+        },
+        "check": "pass"
+      },
+      {
+        "name": "rtc",
+        "seconds": 12,
+        "events": [
+          {
+            "type": "waiting",
+            "ms": 49.79999999701977,
+            "currentTime": 0
+          },
+          {
+            "type": "playing",
+            "ms": 596.5999999940395,
+            "currentTime": 0
+          }
+        ],
+        "errors": [],
+        "startEpochMs": 1797527282151.3,
+        "startupMs": 592,
+        "playMs": 12008.09999999404,
+        "stallMs": 0,
+        "dropped": 0,
+        "total": 360,
+        "clockStart": -0.300048828125,
+        "clockEnd": -0.60009765625,
+        "width": 1280,
+        "height": 720,
+        "fatal": false,
+        "frames": 354,
+        "validFrames": 354,
+        "minMs": -0.7,
+        "p50Ms": 33.4,
+        "p95Ms": 49.8,
+        "maxMs": 49.9,
+        "stallPct": 0,
+        "maxGapMs": 66.7,
+        "gapsOver250": 0,
+        "integrity": "fail",
+        "failures": [],
+        "transport": {
+          "state": "connected",
+          "protocol": "udp",
+          "bytes": 6444699,
+          "loopback": true,
+          "lost": 0,
+          "codec": "video/H264",
+          "freezes": 0,
+          "valid": true
+        },
+        "check": "fail"
+      }
+    ]
+  ]
+}

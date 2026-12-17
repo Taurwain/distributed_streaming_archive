@@ -25,7 +25,9 @@ async function startWhep(video) {
   window.receiver = pc;
 }
 
-(async () => {
+module.exports = {startWhep};
+
+if (require.main === module) (async () => {
   fs.mkdirSync(dir);
   console.log(dir);
   const log = '.local/live/whep.log';

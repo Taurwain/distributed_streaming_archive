@@ -23,7 +23,7 @@ const profile = { lowLatencyMode: true, maxBufferLength: 10, maxMaxBufferLength:
 const sha = path => createHash('sha256').update(fs.readFileSync(path)).digest('hex');
 const redact = s => s.replace(/session=[^&\s"]+/g, 'session=REDACTED');
 
-async function observe({ stream, seconds, profile }) {
+async function observe({ stream, seconds, profile, sampleAtRead = false }) {
   const video = document.querySelector('video');
   const canvas = document.createElement('canvas');
   canvas.width = 1152;
@@ -76,11 +76,15 @@ async function observe({ stream, seconds, profile }) {
   function capture(now, metadata) {
     if (first === null) first = metadata.expectedDisplayTime - started;
     const source = decode();
+    // The video element may advance between the callback's expectedDisplayTime
+    // and drawImage(). In readout mode timestamp the actual read of these pixels.
+    const readout = absolute(performance.now());
     const display = absolute(metadata.expectedDisplayTime);
     rows.push({
       frame: metadata.presentedFrames, media_s: metadata.mediaTime, source_ms: source,
       submit_ms: absolute(metadata.presentationTime), display_ms: display, callback_ms: absolute(now),
-      latency_ms: source === null ? null : Math.round((display - source) * 10) / 10
+      ...(sampleAtRead ? {readout_ms:readout} : {}),
+      latency_ms: source === null ? null : Math.round(((sampleAtRead ? readout : display) - source) * 10) / 10
     });
     video.requestVideoFrameCallback(capture);
   }
