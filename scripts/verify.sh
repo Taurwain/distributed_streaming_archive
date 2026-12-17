@@ -30,5 +30,5 @@ modules=0
 while IFS= read -r -d '' mod; do
     ((modules+=1))
     (cd "$(dirname "$mod")" && go test ./... && go vet ./...)
-done < <(find . -type d \( -name .git -o -name vendor -o -name node_modules \) -prune -o -name go.mod -print0)
+done < <(find . -type d \( -name .git -o -name .local -o -name vendor -o -name node_modules \) -prune -o -name go.mod -print0)
 echo "Offline gate passed. Go modules tested: $modules"

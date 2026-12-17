@@ -1,0 +1,6 @@
+vendor/** -diff linguist-vendored
+*.woff2 binary
+*.pdf binary
+*.pptx binary
+*.png binary
+*.mp4 binary
