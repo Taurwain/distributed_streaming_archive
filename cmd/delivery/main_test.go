@@ -94,6 +94,14 @@ func TestDelivery(t *testing.T) {
 	if !strings.Contains(m, "delivery_segments_total 2\n") || !strings.Contains(m, fmt.Sprintf("delivery_bytes_total %d\n", len(sample)+10)) {
 		t.Fatalf("metrics %q", m)
 	}
+	d.draining.Store(true)
+	request("GET", "/readyz", "", 503)
+	request("GET", "/healthz", "", 200)
+	if request("GET", "/seg000.ts", "", 200).Body.String() != "segment" {
+		t.Fatal("late request lost while withdrawing from the Service")
+	}
+	request("GET", "/index.m3u8", "", 200)
+	d.draining.Store(false)
 	if err := os.Remove(filepath.Join(dir, "seg000.ts")); err != nil {
 		t.Fatal(err)
 	}

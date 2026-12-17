@@ -19,6 +19,7 @@ import (
 
 type delivery struct {
 	active    atomic.Pointer[cache]
+	draining  atomic.Bool
 	cacheLost atomic.Bool
 	segments  atomic.Uint64
 	bytes     atomic.Uint64
@@ -40,7 +41,7 @@ func (d *delivery) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		return
 	case "/readyz":
-		if c == nil {
+		if c == nil || d.draining.Load() {
 			w.WriteHeader(http.StatusServiceUnavailable)
 		} else {
 			w.WriteHeader(http.StatusOK)
@@ -144,7 +145,11 @@ func run() error {
 	case err := <-done:
 		return err
 	case <-ctx.Done():
-		d.active.Store(nil)
+		// During HPA scale-down, Service routes can briefly still point to
+		// this pod. Withdraw readiness first, but serve those requests from
+		// the intact cache. Leave 20s to finish transfers within the 30s grace.
+		d.draining.Store(true)
+		time.Sleep(5 * time.Second)
 		drain, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 		defer cancel()
 		return server.Shutdown(drain)
