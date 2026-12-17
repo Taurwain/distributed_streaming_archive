@@ -1,0 +1,241 @@
+openapi: 3.0.3
+info:
+  title: Управление архивом HLS
+  version: 1.0.0
+  description: Режим MODE применяется при запуске единственного экземпляра control.
+servers:
+  - url: http://127.0.0.1:18080
+paths:
+  /api/videos:
+    get:
+      summary: Получить каталог
+      responses:
+        '200':
+          description: Карточки в порядке ID
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Video'}
+    post:
+      summary: Зарегистрировать подготовленный набор файлов origin
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Registration'}
+      responses:
+        '201': {$ref: '#/components/responses/Card'}
+        '200': {$ref: '#/components/responses/Card'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/videos/{id}:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    get:
+      summary: Получить карточку
+      responses:
+        '200': {$ref: '#/components/responses/Card'}
+        '404': {$ref: '#/components/responses/Error'}
+  /api/videos/{id}/status:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    get:
+      summary: Проверить состояние без продления активности
+      responses:
+        '200': {$ref: '#/components/responses/Card'}
+        '404': {$ref: '#/components/responses/Error'}
+  /api/videos/{id}/prepare:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    post:
+      summary: Запросить просмотр
+      responses:
+        '200': {$ref: '#/components/responses/Card'}
+        '202': {$ref: '#/components/responses/Waiting'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/admin/policy:
+    get:
+      summary: Получить версию, сохранённую и применённую политику
+      security: [{operator: []}]
+      responses:
+        '200':
+          description: Политика и свежесть сбора метрик
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version: {type: integer}
+                  mode: {type: string, enum: [static, dynamic]}
+                  saved: {$ref: '#/components/schemas/Policy'}
+                  effective: {$ref: '#/components/schemas/Policy'}
+                  metrics_fresh: {type: boolean}
+        '401': {$ref: '#/components/responses/Error'}
+  /api/admin/videos/{id}:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    get:
+      summary: Получить состояние операции и причину ошибки
+      security: [{operator: []}]
+      responses:
+        '200':
+          description: Сведения для оператора
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: '#/components/schemas/Video'}
+                  - type: object
+                    properties:
+                      attempts: {type: integer}
+                      operation: {type: object}
+                      reason: {type: string}
+                      metrics_fresh: {type: boolean}
+                      active_requests: {type: integer}
+                      cluster_error: {type: string}
+                      effective_policy: {$ref: '#/components/schemas/Policy'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /api/admin/videos/{id}/retry:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    post:
+      summary: Повторить прогрев из ERROR или COLD
+      security: [{operator: []}]
+      responses:
+        '202': {$ref: '#/components/responses/Waiting'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /media/{id}/{file}:
+    parameters:
+      - {$ref: '#/components/parameters/ID'}
+      - in: path
+        name: file
+        required: true
+        schema: {type: string, pattern: '^(index\.m3u8|seg[0-9]{3}\.ts)$'}
+    get:
+      summary: Получить проверенный манифест или сегмент
+      responses:
+        '200':
+          description: Объект HLS
+          content:
+            application/vnd.apple.mpegurl: {schema: {type: string}}
+            video/mp2t: {schema: {type: string, format: binary}}
+        '206': {description: Диапазон байтов}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /healthz:
+    get:
+      responses:
+        '200': {description: Процесс работает}
+  /readyz:
+    get:
+      responses:
+        '200': {description: База доступна}
+        '503': {$ref: '#/components/responses/Error'}
+  /metrics:
+    get:
+      responses:
+        '200': {description: Метрики Prometheus}
+  /api/demo/load:
+    get:
+      responses:
+        '200': {description: Состояние генератора нагрузки}
+    post:
+      summary: Запустить нагрузку на 90 секунд или остановить при viewers = 0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, viewers]
+              properties:
+                id: {type: string, enum: [a, b, c]}
+                viewers: {type: integer, minimum: 0, maximum: 60}
+      responses:
+        '200': {description: Состояние генератора}
+        '400': {description: Ошибка параметров}
+        '403': {description: Недопустимый Origin}
+components:
+  securitySchemes:
+    operator: {type: http, scheme: bearer}
+  parameters:
+    ID: {name: id, in: path, required: true, schema: {type: string}}
+  responses:
+    Card:
+      description: Карточка записи
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Video'}
+    Waiting:
+      description: Повторить GET status_url через указанное число секунд
+      headers:
+        Retry-After: {schema: {type: integer}}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Video'}
+    Error:
+      description: Ошибка запроса
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, message, request_id]
+            properties:
+              code: {type: string}
+              message: {type: string}
+              request_id: {type: string}
+              error_code: {type: string}
+              status_url: {type: string}
+  schemas:
+    Policy:
+      type: object
+      properties:
+        mode: {type: string, enum: [static, dynamic]}
+        idle_seconds: {type: integer}
+        lease_seconds: {type: integer}
+        warming_seconds: {type: integer}
+        max_attempts: {type: integer}
+        min_replicas: {type: integer}
+        max_replicas: {type: integer}
+        max_videos: {type: integer}
+    Video:
+      type: object
+      required: [id, title, duration_seconds, state, available, playback_url, status_url, desired, ready, rps, mode, error_code]
+      properties:
+        id: {type: string}
+        title: {type: string}
+        duration_seconds: {type: integer}
+        state: {type: string, enum: [COLD, WARMING, HOT, COOLING, ERROR]}
+        available: {type: boolean}
+        playback_url: {type: string, description: Пустая строка до готовности}
+        status_url: {type: string}
+        desired: {type: integer}
+        ready: {type: integer}
+        rps: {type: number, description: Среднее число GET сегментов за десять секунд}
+        mode: {type: string, enum: [static, dynamic]}
+        error_code: {type: string}
+    Registration:
+      type: object
+      additionalProperties: false
+      required: [id, title, duration_seconds, origin_uri, profile, files]
+      properties:
+        id: {type: string, pattern: '^[a-z0-9]([a-z0-9-]{0,52}[a-z0-9])?$'}
+        title: {type: string}
+        duration_seconds: {type: integer, minimum: 1}
+        origin_uri: {type: string, example: 'origin://a'}
+        profile: {type: string, example: hls-720p}
+        files:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            additionalProperties: false
+            required: [path, size_bytes, sha256]
+            properties:
+              path: {type: string, pattern: '^(index\.m3u8|seg[0-9]{3}\.ts)$'}
+              size_bytes: {type: integer, minimum: 1, maximum: 16777216}
+              sha256: {type: string, pattern: '^[a-fA-F0-9]{64}$'}

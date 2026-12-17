@@ -9,7 +9,7 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("kind", choices=["implement", "review"])
+parser.add_argument("kind", choices=["implement", "review", "snapshot"])
 parser.add_argument("task_id")
 parser.add_argument("goal")
 args = parser.parse_args()
@@ -41,9 +41,11 @@ if args.kind == "implement":
         parser.error("AF requirements exceed 64 KiB. Split this patch or use review.")
     cmd = ["task", "plan", "--authority", base]
 else:
-    task.update(pipeline=dict(name="onboard/review-code", fallback="refuse"), strategy="light")
+    task.update(kind="review",pipeline=dict(name="onboard/review-code", fallback="refuse"), strategy="light")
     task["requirements"] = {"review_scope": args.goal}
-    cmd = ["review", "plan", "--base", "HEAD", "--uncommitted"]
+    cmd = ["review", "plan", "--uncommitted"]
+    if args.kind == "review":
+        cmd.extend(["--base", "HEAD"])
 
 with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as request:
     json.dump(task, request)

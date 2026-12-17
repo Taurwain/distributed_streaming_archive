@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: seed, namespace: archive}
+spec:
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: copy
+    image: postgres:15-alpine
+    command: [sleep, "900"]
+    resources:
+      requests: {cpu: 20m, memory: 16Mi}
+      limits: {cpu: "1", memory: 128Mi}
+    volumeMounts:
+    - {name: archive, mountPath: /origin}
+  volumes:
+  - name: archive
+    persistentVolumeClaim: {claimName: origin}

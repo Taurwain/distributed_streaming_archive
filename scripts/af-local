@@ -6,4 +6,9 @@ export TMPDIR="${XDG_CACHE_HOME:-$HOME/.cache}/af-vlass/tmp"
 mkdir -p -m 700 "$TMPDIR"
 export PATH="$HOME/.local/bin:$PATH"
 cd "$(dirname "$0")/.."
-exec unshare --map-current-user --net af "$@"
+# httptest.NewTLSServer needs loopback. Keep capabilities only inside the
+# new user namespace for this one command, then drop them before starting af.
+exec unshare --map-current-user --net --keep-caps bash -ec '
+  /usr/bin/ip link set lo up
+  exec /usr/bin/setpriv --inh-caps=-all --ambient-caps=-all --bounding-set=-all af "$@"
+' af-local "$@"

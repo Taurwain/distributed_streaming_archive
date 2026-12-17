@@ -1,0 +1,192 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: observe, namespace: archive}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: observe, namespace: archive}
+rules:
+- apiGroups: [""]
+  resources: [pods, endpoints, services]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: observe, namespace: archive}
+subjects:
+- {kind: ServiceAccount, name: observe, namespace: archive}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: observe}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prom, namespace: archive}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 3s
+      scrape_timeout: 2s
+      evaluation_interval: 3s
+    scrape_configs:
+    - job_name: gateway
+      static_configs:
+      - targets: ["control:8080"]
+        labels: {namespace: archive}
+      metric_relabel_configs:
+      - source_labels: [video_id]
+        regex: '([abc])'
+        target_label: service
+        replacement: 'delivery-$1'
+    - job_name: delivery
+      kubernetes_sd_configs:
+      - role: endpoints
+        namespaces: {names: [archive]}
+      relabel_configs:
+      - source_labels: [__meta_kubernetes_service_name]
+        regex: 'delivery-.+'
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+      - source_labels: [__meta_kubernetes_service_name]
+        target_label: service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prom, namespace: archive}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: prom}}
+  template:
+    metadata: {labels: {app: prom}}
+    spec:
+      serviceAccountName: observe
+      securityContext: {fsGroup: 65534}
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.5.0
+        args: ["--config.file=/cfg/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=12h"]
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: "1", memory: 512Mi}
+        readinessProbe:
+          httpGet: {path: /-/ready, port: 9090}
+          periodSeconds: 3
+        volumeMounts:
+        - {name: cfg, mountPath: /cfg}
+        - {name: data, mountPath: /prometheus}
+      volumes:
+      - name: cfg
+        configMap: {name: prom}
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prom, namespace: archive}
+spec:
+  selector: {app: prom}
+  ports: [{port: 9090}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: adapter, namespace: archive}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: archive-adapter-auth}
+subjects:
+- {kind: ServiceAccount, name: adapter, namespace: archive}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: "system:auth-delegator"}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: archive-adapter-auth-reader, namespace: kube-system}
+subjects:
+- {kind: ServiceAccount, name: adapter, namespace: archive}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: extension-apiserver-authentication-reader}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: adapter-objects, namespace: archive}
+subjects:
+- {kind: ServiceAccount, name: adapter, namespace: archive}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: observe}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: read-segment-metrics, namespace: archive}
+rules:
+- apiGroups: [custom.metrics.k8s.io]
+  resources: ["services/archive_segment_rps"]
+  verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: read-segment-metrics, namespace: archive}
+subjects:
+- {kind: ServiceAccount, name: horizontal-pod-autoscaler, namespace: kube-system}
+- {kind: User, name: "system:kube-controller-manager", apiGroup: rbac.authorization.k8s.io}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: read-segment-metrics}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: adapter, namespace: archive}
+data:
+  config.yaml: |
+    rules:
+    - seriesQuery: 'archive_segment_requests_total{service!="",namespace="archive"}'
+      resources:
+        overrides:
+          service: {resource: "service"}
+          namespace: {resource: "namespace"}
+      name:
+        matches: "^archive_segment_requests_total$"
+        as: "archive_segment_rps"
+      metricsQuery: 'sum(rate(<<.Series>>{<<.LabelMatchers>>}[15s])) by (<<.GroupBy>>)'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: adapter, namespace: archive}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: adapter}}
+  template:
+    metadata: {labels: {app: adapter}}
+    spec:
+      serviceAccountName: adapter
+      securityContext: {fsGroup: 65534}
+      containers:
+      - name: adapter
+        image: registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0
+        args: ["--secure-port=6443", "--cert-dir=/tmp", "--prometheus-url=http://prom:9090", "--metrics-relist-interval=10s", "--metrics-max-age=1m", "--config=/cfg/config.yaml"]
+        resources:
+          requests: {cpu: 50m, memory: 48Mi}
+          limits: {cpu: 500m, memory: 192Mi}
+        readinessProbe:
+          httpGet: {path: /healthz, port: 6443, scheme: HTTPS}
+          periodSeconds: 3
+        volumeMounts:
+        - {name: cfg, mountPath: /cfg}
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - name: cfg
+        configMap: {name: adapter}
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: adapter, namespace: archive}
+spec:
+  selector: {app: adapter}
+  ports: [{port: 443, targetPort: 6443}]
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata: {name: v1beta1.custom.metrics.k8s.io}
+spec:
+  group: custom.metrics.k8s.io
+  version: v1beta1
+  groupPriorityMinimum: 100
+  versionPriority: 100
+  insecureSkipTLSVerify: true
+  service: {name: adapter, namespace: archive}
