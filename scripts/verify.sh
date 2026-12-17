@@ -30,6 +30,7 @@ if command -v node >/dev/null; then
     for script in live/*.cjs; do node --check "$script"; done
     for script in web/*.js; do node --input-type=module --check < "$script"; done
 fi
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
 modules=0
 while IFS= read -r -d '' mod; do
     ((modules+=1))

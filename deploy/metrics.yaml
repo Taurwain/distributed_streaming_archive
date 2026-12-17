@@ -33,7 +33,7 @@ data:
         labels: {namespace: archive}
       metric_relabel_configs:
       - source_labels: [video_id]
-        regex: '([abc])'
+        regex: '([abc]|replay-[0-9a-f]{16})'
         target_label: service
         replacement: 'delivery-$1'
     - job_name: delivery

@@ -2,9 +2,11 @@ const $ = id => document.getElementById(id);
 const video = document.querySelector("video");
 const player = $("player");
 const seek = $("seek");
-const liveURL = "http://127.0.0.1:18888/live/index.m3u8";
+export function streamURL(id) {
+  if (id === "live" || id === "session") return "http://127.0.0.1:18888/" + id + "/index.m3u8";
+}
 const pad = n => String(Math.floor(n)).padStart(2, "0");
-export const duration = n => pad(n / 60) + ":" + pad(n % 60);
+export const duration = n => (n >= 3600 ? Math.floor(n / 3600) + ":" : "") + pad(n / 60 % 60) + ":" + pad(n % 60);
 export const poster = id => "/posters/" + encodeURIComponent(id) + ".jpg";
 
 export async function api(url, options = {}) {
@@ -42,7 +44,7 @@ export async function prepare(id, signal) {
 
 let source, hls, session, idleTimer, startupTimer;
 let busy = false, attached = false, speed = 1;
-const live = () => source?.id === "live";
+const live = () => Boolean(streamURL(source?.id));
 
 function icon(button, name, label) {
   button.querySelector("use").setAttribute("href", "#i-" + name);
@@ -103,7 +105,8 @@ function progress() {
   $("total").textContent = length ? duration(length) : "";
 }
 
-function reset(message = "") {
+function reset(message = "", ended = false) {
+  const stopped = source?.id === "session" && (ended || message);
   player.classList.remove("streaming");
   session?.abort();
   session = null;
@@ -114,11 +117,15 @@ function reset(message = "") {
   video.pause();
   video.removeAttribute("src");
   video.load();
-  overlay(message);
+  overlay(stopped ? "" : message);
+  if (stopped) {
+    $("title").textContent = ended ? "Публикация завершена" : "Нет сигнала";
+    video.dispatchEvent(new Event("publicationstop"));
+  }
   progress();
 }
 
-export function selectSource(item) {
+export function selectSource(item, image) {
   source = item;
   speed = 1;
   $("speed").textContent = "1×";
@@ -127,7 +134,7 @@ export function selectSource(item) {
   $("format").textContent = live() ? "LL-HLS" : "Архив";
   $("title").textContent = item?.title || "";
   seek.hidden = $("speed").hidden = live();
-  if (item && !live()) video.poster = poster(item.id);
+  if (image?.naturalWidth) video.poster = image.src;
   else video.removeAttribute("poster");
   reset();
 }
@@ -135,9 +142,10 @@ export function selectSource(item) {
 async function start() {
   const current = session = new AbortController();
   const {signal} = current;
+  $("title").textContent = source.title;
   try {
     overlay(live() ? "Подключение к эфиру…" : "Подготовка записи…", true);
-    const url = live() ? liveURL : await prepare(source.id, signal);
+    const url = streamURL(source.id) || await prepare(source.id, signal);
     signal.throwIfAborted();
     overlay("Загрузка потока…", true);
     startupTimer = setTimeout(() => reset("Поток не отвечает. Повторите запуск"), 25000);
@@ -194,9 +202,20 @@ video.onplaying = () => {
   }
 };
 video.onwaiting = () => {
-  if (attached && !video.paused) overlay("Буферизация…", true);
+  if (attached && !video.paused) {
+    overlay("Буферизация…", true);
+    // A publisher can disappear without ever sending an ENDLIST.
+    if (source.id === "session") {
+      clearTimeout(startupTimer);
+      startupTimer = setTimeout(() => reset("Нет сигнала"), 12000);
+    }
+  }
 };
-video.onpause = video.onended = () => {
+video.onpause = video.onended = event => {
+  if (event.type === "ended" && attached && source.id === "session") {
+    reset("", true);
+    return;
+  }
   if (attached && video.paused && !video.seeking) overlay();
   progress();
 };

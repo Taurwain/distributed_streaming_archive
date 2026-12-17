@@ -13,23 +13,24 @@ import (
 )
 
 type card struct {
-	ID        string  `json:"id"`
-	Title     string  `json:"title"`
-	Duration  int     `json:"duration_seconds"`
-	State     string  `json:"state"`
-	Available bool    `json:"available"`
-	Playback  string  `json:"playback_url"`
-	Status    string  `json:"status_url"`
-	Desired   int     `json:"desired"`
-	Ready     int     `json:"ready"`
-	RPS       float64 `json:"rps"`
-	Mode      string  `json:"mode"`
-	Error     string  `json:"error_code"`
+	Registered time.Time `json:"registered_at"`
+	ID         string    `json:"id"`
+	Title      string    `json:"title"`
+	Duration   int       `json:"duration_seconds"`
+	State      string    `json:"state"`
+	Available  bool      `json:"available"`
+	Playback   string    `json:"playback_url"`
+	Status     string    `json:"status_url"`
+	Desired    int       `json:"desired"`
+	Ready      int       `json:"ready"`
+	RPS        float64   `json:"rps"`
+	Mode       string    `json:"mode"`
+	Error      string    `json:"error_code"`
 }
 
 func (s *Server) card(v *video) card {
 	now := time.Now()
-	c := card{ID: v.reg.ID, Title: v.reg.Title, Duration: v.reg.Duration, State: v.op.State, Available: v.available(now), Status: "/api/videos/" + v.reg.ID + "/status", Desired: v.desired, Ready: v.ready, RPS: v.traffic.rate(now), Mode: s.cfg.Mode, Error: v.op.Error}
+	c := card{Registered: v.registered, ID: v.reg.ID, Title: v.reg.Title, Duration: v.reg.Duration, State: v.op.State, Available: v.available(now), Status: "/api/videos/" + v.reg.ID + "/status", Desired: v.desired, Ready: v.ready, RPS: v.traffic.rate(now), Mode: s.cfg.Mode, Error: v.op.Error}
 	if c.Available {
 		c.Playback = "/media/" + c.ID + "/" + manifest
 	}
@@ -100,7 +101,10 @@ func (s *Server) Handler(mux *http.ServeMux) http.Handler {
 	}))
 	mux.HandleFunc("/api/", notFound)
 	mux.HandleFunc("/media/", notFound)
-	mux.Handle("/", http.FileServer(http.Dir(s.cfg.Web)))
+	static := http.FileServer(http.Dir(s.cfg.Web))
+	mux.HandleFunc("GET /posters/{file}", s.poster(static))
+	mux.HandleFunc("/posters/", notFound)
+	mux.Handle("/", static)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var id [12]byte
 		_, _ = rand.Read(id[:])
@@ -177,6 +181,9 @@ func (s *Server) prepare(retry bool) http.HandlerFunc {
 		c := s.card(v)
 		v.mu.Unlock()
 		switch {
+		case errors.Is(err, errActiveLimit):
+			w.Header().Set("Retry-After", "5")
+			problem(w, 503, "ACTIVE_LIMIT", "All active video slots are in use")
 		case errors.Is(err, errConflict):
 			problem(w, 409, "CONFLICT", "Cannot retry in this state")
 		case errors.Is(err, errUnavailable):

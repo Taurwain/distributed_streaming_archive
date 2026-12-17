@@ -1,0 +1,12 @@
+2026/12/17 09:09:43 session=20261217-160925-494583_+0700.mp4 start
+2026/12/17 09:09:44 id=replay-0574825b915cf604 duration=20s segments=10 verified
+2026/12/17 09:09:45 id=replay-0574825b915cf604 verified on origin
+2026/12/17 09:09:45 id=replay-0574825b915cf604 state=COLD registered
+2026/12/17 09:09:58 session=20261217-160925-494583_+0700.mp4 start
+2026/12/17 09:09:58 id=replay-0574825b915cf604 duration=20s segments=10 verified
+2026/12/17 09:09:59 id=replay-0574825b915cf604 verified on origin
+2026/12/17 09:09:59 id=replay-0574825b915cf604 state=HOT registered
+2026/12/17 09:11:49 session=20261217-161133-707433_+0700.mp4 start
+2026/12/17 09:11:50 id=replay-e459860b316bda03 duration=16s segments=8 verified
+2026/12/17 09:11:51 id=replay-e459860b316bda03 verified on origin
+2026/12/17 09:11:51 id=replay-e459860b316bda03 state=COLD registered

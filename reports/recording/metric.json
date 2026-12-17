@@ -1,0 +1,1 @@
+{"kind":"MetricValueList","apiVersion":"custom.metrics.k8s.io/v1beta1","metadata":{},"items":[{"describedObject":{"kind":"Service","namespace":"archive","name":"delivery-replay-0574825b915cf604","apiVersion":"/v1"},"metricName":"archive_segment_rps","timestamp":"2026-12-17T09:10:21Z","value":"0","selector":null}]}

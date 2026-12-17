@@ -53,7 +53,7 @@ def catalog():
 
 
 before = catalog()
-assert sorted(x[0] for x in before) == ["a", "b", "c"]
+assert {"a", "b", "c"} <= {x[0] for x in before}
 api("/api/videos/missing", expected=(404,))
 api("/api/admin/policy", expected=(401,))
 api("/api/admin/policy", admin=True)
@@ -68,6 +68,7 @@ print("PASS  catalog, auth, invalid path, idempotency, ID conflict")
 verify_delivery()
 if args.restart:
     subprocess.run(["bash","-ec",'source scripts/env.sh; check_demo_cluster; kubectl -n archive rollout restart deploy/control; kubectl -n archive rollout status deploy/control --timeout=90s; scripts/forward.sh'], check=True)
-    assert before == catalog()
+    # A new replay can finish while control is restarting.
+    assert set(before) <= set(catalog())
     print("PASS  catalog after control restart")
     verify_delivery()

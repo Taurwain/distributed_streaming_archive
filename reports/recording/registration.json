@@ -1,0 +1,64 @@
+{
+  "id": "replay-0574825b915cf604",
+  "title": "Запись эфира · 0574825b",
+  "origin_uri": "origin://replay-0574825b915cf604",
+  "duration_seconds": 20,
+  "profile": "hls-720p",
+  "files": [
+    {
+      "path": "index.m3u8",
+      "size_bytes": 421,
+      "sha256": "cad720922dcea719477674eecf39dc457f9d67594874c7d8f2af22b1fd9281c3"
+    },
+    {
+      "path": "seg000.ts",
+      "size_bytes": 1032684,
+      "sha256": "a0b2e1eb6e2d4de0b5a28762332adf7e00928487b59df776688a92b9fed2243b"
+    },
+    {
+      "path": "seg001.ts",
+      "size_bytes": 1027984,
+      "sha256": "4fff07db3ab4fc4604626c2db648223105002341e8d2b6a71c656cb440ed3cf3"
+    },
+    {
+      "path": "seg002.ts",
+      "size_bytes": 1021968,
+      "sha256": "41a3b3771ffc9e193a78efb99af0bd26109d9f2c6575869cffa770b0d83b85ac"
+    },
+    {
+      "path": "seg003.ts",
+      "size_bytes": 1035316,
+      "sha256": "ad6b53e4ac009743560f7bbcf1c52f18fa9dbbb72271d407d82a3c529606bd9a"
+    },
+    {
+      "path": "seg004.ts",
+      "size_bytes": 1031368,
+      "sha256": "080b614057d922c2f132f562106d58db0f4b812775690d3dea0d301853dc2fc6"
+    },
+    {
+      "path": "seg005.ts",
+      "size_bytes": 1030240,
+      "sha256": "007580a23ecfdfe1950e0097b2e09d15f336d5edad8780944b2708478ef4745d"
+    },
+    {
+      "path": "seg006.ts",
+      "size_bytes": 1032120,
+      "sha256": "b5b54ece0bd8fe31db3c9597fc0399922b34d93fd94f2944fef79b6bf6c264cd"
+    },
+    {
+      "path": "seg007.ts",
+      "size_bytes": 1028736,
+      "sha256": "08786cab862818caa431163b300cf3556a61b55b684c1a207f6b9a71f5d6f46b"
+    },
+    {
+      "path": "seg008.ts",
+      "size_bytes": 1030992,
+      "sha256": "eafe02bdd23b3896d1980be86904000f43c572f6ae63f9d2d64eaef864295499"
+    },
+    {
+      "path": "seg009.ts",
+      "size_bytes": 1010688,
+      "sha256": "c2c8c21d8722eefae63f4afc417f3465099b46df2ac70826523105e6cd240675"
+    }
+  ]
+}

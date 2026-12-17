@@ -1,0 +1,6 @@
+2026-12-17T09:11:32.825+00:00 SRT synthetic session started
+2026-12-17T09:11:38.620+00:00 Chromium viewing current LL-HLS session
+2026-12-17T09:11:50.563+00:00 publisher ended
+2026-12-17T09:11:52.367+00:00 recording appeared replay-e459860b316bda03 COLD 16
+2026-12-17T09:11:57.091+00:00 replayed HOT
+2026-12-17T09:11:58.423+00:00 PASS, no horizontal overflow at 1366, 920, 390

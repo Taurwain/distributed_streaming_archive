@@ -1,8 +1,12 @@
-import {api, prepare, selectSource, duration, poster} from "./player.js";
+import {recordPanel} from "./recording.js";
+import {api, prepare, selectSource, streamURL, duration, poster} from "./player.js";
 
 const $ = id => document.getElementById(id);
 const video = document.querySelector("video");
 const live = {id:"live", title:"Прямой эфир"};
+const publication = {id:"session", title:"Текущая публикация"};
+const isReplay = id => /^replay-[0-9a-f]{16}$/i.test(id);
+const canLoad = id => ["a","b","c"].includes(id);
 const states = {
   COLD:["В архиве","#93bafa"], WARMING:["Прогрев","#ffc476"],
   HOT:["Готово","var(--lime)"], COOLING:["Охлаждение","#9bafff"],
@@ -10,7 +14,11 @@ const states = {
 };
 const rows = new Map();
 const history = new Map();
+const firstSeen = new Map();
+const records = $("records");
 let videos = [], selected, connected = false;
+let probe, newest;
+let sessionStartIds, sessionStopped = false;
 let load, pending, sending = false, revision = 0;
 const selectedCard = () => videos.find(item => item.id === selected);
 const titleOf = id => videos.find(item => item.id === id)?.title || id.toUpperCase();
@@ -20,37 +28,183 @@ setInterval(clock, 1000);
 
 function select(item) {
   if (selected === item?.id) return;
+  probe?.abort();
   selected = item?.id;
-  selectSource(item);
-  if (selected === "live") history.delete("live");
+  sessionStartIds = selected === "session" ? new Set(videos.map(v => v.id)) : null;
+  sessionStopped = false;
+  selectSource(item, rows.get(selected)?.querySelector("img"));
+  if (streamURL(selected)) history.delete(selected);
   for (const [id, row] of rows) row.ariaPressed = String(selected === id);
   $("live").ariaPressed = String(selected === "live");
+  $("publication").ariaPressed = String(selected === "session");
+  $("probe").textContent = selected === "session" ? "LL-HLS" : "Проверить";
+  if (selected === newest) $("jump").classList.remove("fresh");
+  updateJump();
   $("loadError").hidden = true;
   renderStats();
   renderLoad();
 }
 $("live").onclick = () => select(live);
 
+// The catalog has no publication-to-replay key. Offer a newly arrived VOD by
+// name without assuming it belongs to this viewer or interrupting playback.
+function newRecording() {
+  return sessionStartIds && newest && !sessionStartIds.has(newest);
+}
+$("openReplay").onclick = () => {
+  if (newRecording()) rows.get(newest).click();
+};
+video.addEventListener("publicationstop", () => {
+  sessionStopped = true;
+  $("probe").textContent = "Проверить";
+  renderLoad();
+});
+video.addEventListener("playing", () => {
+  if (selected !== "session") return;
+  sessionStopped = false;
+  $("probe").textContent = "LL-HLS";
+  renderLoad();
+});
+
+// MediaMTX returns 404 between publications. Only probe on an explicit request
+// and leave the current player untouched until we have a live playlist.
+$("publication").onclick = async () => {
+  if ((selected === "session" && !sessionStopped) || probe) return;
+  const controller = probe = new AbortController();
+  const button = $("publication");
+  const status = $("probe");
+  button.disabled = true;
+  status.textContent = "Проверка…";
+  try {
+    const response = await fetch(streamURL("session"), {
+      cache:"no-store", signal:AbortSignal.any([controller.signal, AbortSignal.timeout(6000)])
+    });
+    const manifest = response.ok ? await response.text() : "";
+    controller.signal.throwIfAborted();
+    if (/^#EXTM3U\b/.test(manifest) && /^#EXT-X-(STREAM-INF|TARGETDURATION):/m.test(manifest)
+        && !manifest.includes("#EXT-X-ENDLIST")) {
+      probe = null;
+      if (selected === "session") {
+        sessionStopped = false;
+        status.textContent = "LL-HLS";
+        $("big").click();
+        return;
+      }
+      select(publication);
+    } else {
+      status.textContent = response.status === 404 || response.ok ? "Нет эфира" : "Недоступно";
+    }
+  } catch {
+    status.textContent = controller.signal.aborted ? "Проверить" : "Нет связи";
+  } finally {
+    probe = null;
+    button.disabled = false;
+  }
+};
+
+// Use the original PostgreSQL registration time even on a fresh page load.
+const localTime = new Intl.DateTimeFormat("ru", {day:"2-digit", month:"2-digit",
+  hour:"2-digit", minute:"2-digit", second:"2-digit"});
+
+function orderCatalog(items) {
+  const seen = performance.now();
+  const originals = [], replays = [];
+  for (const item of items) {
+    if (isReplay(item.id)) {
+      if (!firstSeen.has(item.id)) firstSeen.set(item.id, seen);
+      const registered = Date.parse(item.registered_at);
+      if (Number.isFinite(registered)) item.title = "Эфир · " + localTime.format(registered);
+      replays.push(item);
+    } else originals.push(item);
+  }
+  originals.sort((a,b) => a.id.localeCompare(b.id));
+  replays.sort((a,b) => Date.parse(b.registered_at) - Date.parse(a.registered_at) ||
+    firstSeen.get(b.id) - firstSeen.get(a.id));
+  return originals.concat(replays);
+}
+
+async function loadPoster(id, img) {
+  img.onload = () => {
+    img.hidden = false;
+    if (selected === id && !video.hasAttribute("src")) video.poster = img.src;
+  };
+  if (!isReplay(id)) {
+    img.src = poster(id);
+    return;
+  }
+  try {
+    const response = await api(poster(id));
+    const image = await response.blob();
+    if (!img.isConnected) return;
+    img.src = URL.createObjectURL(image);
+  } catch {
+    // The local film icon remains visible if the optional poster is missing.
+  }
+}
+
+function updateJump() {
+  $("openReplay").hidden = !newRecording();
+  $("jump").hidden = !newest || Boolean(newRecording());
+  if (!newest) return;
+  if (newRecording()) $("openReplay").title = titleOf(newest);
+  const top = rows.get(newest).offsetTop;
+  const fresh = $("jump").classList.contains("fresh");
+  const back = !fresh && records.scrollTop > 0 && (records.scrollTop >= top - 1 ||
+    records.scrollTop + records.clientHeight >= records.scrollHeight - 1);
+  const button = $("jump");
+  button.classList.toggle("back", back);
+  button.querySelector("span").textContent = back ? "К началу" : fresh ? "Новая запись" : "Эфиры · " + videos.filter(v => isReplay(v.id)).length;
+  button.title = back ? "К началу каталога" : "К последней записи эфира";
+}
+records.onscroll = updateJump;
+$("jump").onclick = () => {
+  const back = $("jump").classList.contains("back");
+  const row = rows.get(newest);
+  records.scrollTop = back ? 0 : row.offsetTop;
+  if (!back) row.focus({preventScroll:true});
+  $("jump").classList.remove("fresh");
+  updateJump();
+};
+
 function catalog() {
   const ids = videos.map(v => v.id);
   for (const [id, row] of rows) {
     if (!ids.includes(id)) {
+      const src = row.querySelector("img").src;
+      if (src.startsWith("blob:")) URL.revokeObjectURL(src);
       row.remove();
       rows.delete(id);
       history.delete(id);
+      firstSeen.delete(id);
     }
   }
   $("empty").hidden = videos.length > 0;
   $("empty").textContent = connected ? "В архиве пока нет записей" : "Нет связи с каталогом";
-  for (const [index, item] of videos.entries()) {
+  const latest = videos.find(v => isReplay(v.id))?.id;
+  if (latest !== newest) {
+    $("jump").classList.toggle("fresh", Boolean(latest && rows.size && !rows.has(latest)));
+    newest = latest;
+    $("catalogIcon").toggleAttribute("hidden", Boolean(newest));
+    records.classList.toggle("expanded", Boolean(newest));
+  }
+  let previous = $("empty");
+  for (const item of videos) {
     let row = rows.get(item.id);
     if (!row) {
       row = $("row").content.firstElementChild.cloneNode(true);
-      row.querySelector("img").src = poster(item.id);
-      row.onclick = () => select(videos.find(v => v.id === item.id));
-      $("records").insertBefore(row, $("records").querySelectorAll(".source")[index] || null);
+      row.classList.toggle("replay", isReplay(item.id));
+      loadPoster(item.id, row.querySelector("img"));
+      row.onclick = () => {
+        select(videos.find(v => v.id === item.id));
+        if (row.offsetTop < records.scrollTop) records.scrollTop = row.offsetTop;
+        else if (row.offsetTop + row.offsetHeight > records.scrollTop + records.clientHeight)
+          records.scrollTop = row.offsetTop + row.offsetHeight - records.clientHeight;
+      };
       rows.set(item.id, row);
     }
+    if (previous.nextElementSibling !== row) previous.after(row);
+    previous = row;
+    row.classList.toggle("latest", item.id === newest);
     const state = connected && states[item.state];
     const label = row.querySelector("small");
     label.textContent = state ? state[0] : "Нет данных";
@@ -59,7 +213,8 @@ function catalog() {
     row.querySelector("strong").textContent = item.title;
     row.querySelector(".thumb span").textContent = duration(item.duration_seconds);
   }
-  if (selected !== "live" && !selectedCard()) select(videos[0]);
+  updateJump();
+  if (!streamURL(selected) && !selectedCard()) select(videos[0]);
 }
 
 const chart = $("chart");
@@ -196,11 +351,12 @@ function liveBuffer() {
 }
 
 function renderStats() {
-  const direct = selected === "live";
+  const direct = Boolean(streamURL(selected));
+  const session = selected === "session";
   const item = connected ? selectedCard() : null;
-  const rate = direct ? liveLatency() : item?.rps;
-  $("metricTitle").textContent = direct ? "Задержка по метке" : "Запросы сегментов";
-  $("unit").textContent = direct ? "мс" : "запр/с";
+  const rate = session ? liveBuffer() : direct ? liveLatency() : item?.rps;
+  $("metricTitle").textContent = session ? "Буфер видео" : direct ? "Задержка по метке" : "Запросы сегментов";
+  $("unit").textContent = session ? "с" : direct ? "мс" : "запр/с";
   $("rate").textContent = valid(rate) ? rate.toLocaleString("ru",{maximumFractionDigits:2}) : "—";
   $("podsTitle").textContent = direct ? "Кадры видео" : "Реплики";
   $("mode").hidden = !item?.mode;
@@ -227,19 +383,30 @@ function renderStats() {
 
 const loadURL = "/api/demo/load";
 function renderLoad() {
-  const running = load?.viewers > 0;
+  const running = load?.viewers > 0 && canLoad(load.id);
   const stop = running || pending;
   const button = $("launch");
   const showLive = selected === "live" && !stop;
-  button.hidden = showLive;
+  const session = selected === "session" && !stop;
+  const replay = isReplay(selected) && !stop;
+  button.hidden = !stop && !canLoad(selected);
   $("liveP95").hidden = !showLive;
-  $("loadTitle").textContent = showLive ? "Задержка p95" : "Тест нагрузки";
-  button.disabled = sending || (!stop && (!load || !connected || !selectedCard()));
+  recordPanel(showLive, videos.length >= 12, id => {
+    const row = rows.get(id);
+    if (!row) return;
+    row.click();
+    records.scrollTop = row.offsetTop;
+    row.focus({preventScroll:true});
+  });
+  $("loadIcon").setAttribute("href", replay ? "#i-film" : session ? "#i-radio" : showLive ? "#i-time" : "#i-users");
+  $("loadTitle").textContent = replay ? "Запись эфира" : session ? "Публикация" : showLive ? "Задержка p95" : "Тест нагрузки";
+  button.disabled = sending || (!stop && (!load || !connected || !canLoad(selected)));
   button.classList.toggle("stop", Boolean(stop));
   button.querySelector("use").setAttribute("href", stop ? "#i-stop" : "#i-bolt");
   button.querySelector("span").textContent = sending ? "Отправка…" : pending ? "Отменить запуск" :
     running ? "Остановить нагрузку" : "Запустить нагрузку";
   $("remaining").textContent = running ? duration(load.remaining_seconds) : "90 с";
+  $("remaining").hidden = !stop && !selected;
   const profile = $("profile");
   profile.replaceChildren();
   const line = document.createElement("strong");
@@ -250,6 +417,19 @@ function renderLoad() {
   } else if (running) {
     line.textContent = titleOf(load.id) + " · " + load.viewers + " зр.";
     detail.textContent = "Запросы: " + load.requests + " · Ошибки: " + load.errors;
+  } else if (replay) {
+    $("remaining").textContent = duration(selectedCard().duration_seconds);
+    line.textContent = titleOf(selected);
+    detail.textContent = "Эфир завершён и сохранён в архиве. Запись можно перематывать и смотреть на другой скорости.";
+  } else if (session) {
+    $("remaining").textContent = "LL-HLS";
+    if (newRecording()) {
+      line.textContent = titleOf(newest);
+      detail.textContent = "В архиве новая запись. Нажмите «Открыть запись» в каталоге.";
+    } else {
+      line.textContent = sessionStopped ? "Нет сигнала" : "Текущая трансляция";
+      detail.textContent = "Когда запись появится в архиве, её можно будет открыть в каталоге.";
+    }
   } else if (showLive) {
     const values = (history.get("live") || []).map(p => p.value).filter(valid).sort((a,b) => a-b);
     $("remaining").textContent = "60 с";
@@ -276,6 +456,7 @@ $("launch").onclick = async () => {
   if (pending) { pending.controller.abort(); pending = null; renderLoad(); return; }
   const running = load?.viewers > 0;
   const id = running ? load.id : selected;
+  if (!canLoad(id)) return;
   $("loadError").hidden = true;
   const controller = new AbortController();
   try {
@@ -311,7 +492,7 @@ async function fetchCatalog() {
   try {
     const data = await (await api("/api/videos")).json();
     if (!Array.isArray(data)) throw new Error();
-    videos = data.sort((a,b) => a.id.localeCompare(b.id));
+    videos = orderCatalog(data);
     connected = true;
   } catch { connected = false; }
   $("connection").textContent = connected ? "Подключено" : "Нет связи с API";
@@ -334,5 +515,8 @@ async function fetchLoad() {
 fetchCatalog();
 fetchLoad();
 setInterval(() => {
-  if (selected === "live") { sample("live",liveLatency()); renderStats(); }
+  if (streamURL(selected)) {
+    sample(selected, selected === "live" ? liveLatency() : liveBuffer());
+    renderStats();
+  }
 },1000);

@@ -132,19 +132,25 @@ func TestOriginAndGateway(t *testing.T) {
 	}
 }
 
-func TestPostgresLifecycle(t *testing.T) {
+func testDatabase(t *testing.T) *sql.DB {
+	t.Helper()
 	dsn := os.Getenv("CONTROL_TEST_DATABASE_URL")
 	if dsn == "" {
 		t.Skip("set CONTROL_TEST_DATABASE_URL for PostgreSQL integration")
 	}
 	db, err := sql.Open("postgres", dsn)
 	check(t, err)
-	defer db.Close()
+	t.Cleanup(func() { db.Close() })
 	db.SetMaxOpenConns(1)
 	schema := fmt.Sprintf("control_test_%d", time.Now().UnixNano())
 	_, err = db.Exec("CREATE SCHEMA " + schema + "; SET search_path TO " + schema)
 	check(t, err)
-	defer db.Exec("DROP SCHEMA " + schema + " CASCADE")
+	t.Cleanup(func() { db.Exec("DROP SCHEMA " + schema + " CASCADE") })
+	return db
+}
+
+func TestPostgresLifecycle(t *testing.T) {
+	db := testDatabase(t)
 	ctx := context.Background()
 	cfg := Config{Origin: t.TempDir(), Web: t.TempDir(), Token: "test", IdleSeconds: 75, Mode: "dynamic"}
 	reg := fixture(t, cfg.Origin, "a")

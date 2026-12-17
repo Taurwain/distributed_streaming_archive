@@ -1,13 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd -P "$(dirname "$0")/.."
 state="$PWD/.local/live"
+recorder="$PWD/.local/recorder"
 mkdir -p "$state"
 exec 9>"$state/lock"
 flock -w 20 9
 url=http://127.0.0.1:18888/live/index.m3u8
 archive=mediamtx_v1.22.1_linux_amd64.tar.gz
 sha=654fefeaefacec7af6b439ab918cddef24189111a50a6df23ee29aa0c0c31d13
+
+prepare_recorder() (
+  umask 077
+  mkdir -p "$recorder/incoming/session"
+  chmod 0700 "$recorder"
+  GOTOOLCHAIN=local GOPROXY=off GOTELEMETRY=off CGO_ENABLED=0 \
+    go build -mod=vendor -trimpath -o "$recorder/recorder" ./cmd/recorder
+  GOTOOLCHAIN=local GOPROXY=off GOTELEMETRY=off CGO_ENABLED=0 \
+    go build -mod=vendor -trimpath -o "$recorder/sessiondemo" ./cmd/sessiondemo
+  scripts/session.sh config > "$recorder/mediamtx.yml.tmp"
+  mv "$recorder/mediamtx.yml.tmp" "$recorder/mediamtx.yml"
+)
 
 install_media() {
   [[ $(uname -sm) == 'Linux x86_64' ]] || { echo 'Requires Linux x86_64'; exit 1; }
@@ -38,7 +51,7 @@ spawn() {
 
 stop_live() {
   local name pid ticks
-  for name in encoder server; do
+  for name in sessiondemo encoder server; do
     if running "$name"; then
       read -r pid ticks < "$state/$name.pid"
       kill -TERM -- "-$pid" || true
@@ -50,7 +63,7 @@ stop_live() {
 }
 
 ready() {
-  running server && running encoder &&
+  running server && running encoder && running sessiondemo &&
     curl -q -fsL --noproxy '*' --max-time 2 "$url" | grep -q '^#EXT-X-STREAM-INF'
 }
 
@@ -60,11 +73,14 @@ case ${1:-} in
     stop_live
     python3 -c 'import cairo'
     command -v ffmpeg >/dev/null
+    prepare_recorder
     install_media
     trap 'stop_live' EXIT
-    spawn server env -i PATH="$PATH" "$state/mediamtx" "$PWD/live/mediamtx.yml"
+    spawn server env -i PATH="$PWD/.local/tools:$PATH" HOME="$recorder" ARCHIVE_ROOT="$PWD" \
+      "$state/mediamtx" "$recorder/mediamtx.yml"
     sleep .3
     if running server; then
+      spawn sessiondemo env -i PATH="$PWD/.local/tools:$PATH" HOME="$recorder" "$recorder/sessiondemo"
       spawn encoder bash -o pipefail -c '
         python3 live/telemetry.py |
           ffmpeg -nostdin -hide_banner -loglevel warning -filter_threads 1 \
@@ -76,10 +92,10 @@ case ${1:-} in
       for _ in {1..80}; do
         sleep .25
         if ready; then trap - EXIT; echo "ready $url"; exit 0; fi
-        running encoder && running server || break
+        running encoder && running server && running sessiondemo || break
       done
     fi
-    tail -n 15 "$state/server.log" "$state/encoder.log" >&2
+    tail -n 15 "$state/server.log" "$state/encoder.log" "$state/sessiondemo.log" >&2
     exit 1 ;;
   status)
     if ready; then echo "ready $url"; else echo 'live is not ready'; exit 1; fi ;;

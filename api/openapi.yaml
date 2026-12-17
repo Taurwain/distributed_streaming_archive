@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Управление архивом HLS
-  version: 1.0.0
+  version: 1.1.0
   description: Режим MODE применяется при запуске единственного экземпляра control.
 servers:
   - url: http://127.0.0.1:18080
@@ -16,9 +16,11 @@ paths:
             application/json:
               schema:
                 type: array
+                maxItems: 12
                 items: {$ref: '#/components/schemas/Video'}
     post:
       summary: Зарегистрировать подготовленный набор файлов origin
+      description: Для a, b и c зарезервировано по одному месту. До девяти дополнительных записей имеют ID replay- и 16 строчных шестнадцатеричных цифр. При повторе идентичной регистрации возвращается 200, при конфликте или заполнении каталога 409.
       security: [{operator: []}]
       requestBody:
         required: true
@@ -54,7 +56,7 @@ paths:
         '200': {$ref: '#/components/responses/Card'}
         '202': {$ref: '#/components/responses/Waiting'}
         '404': {$ref: '#/components/responses/Error'}
-        '503': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Unavailable'}
   /api/admin/policy:
     get:
       summary: Получить версию, сохранённую и применённую политику
@@ -107,7 +109,18 @@ paths:
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
         '409': {$ref: '#/components/responses/Error'}
-        '503': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /posters/{id}.jpg:
+    parameters: [{$ref: '#/components/parameters/ID'}]
+    get:
+      summary: Получить постер без прогрева записи
+      responses:
+        '200':
+          description: Статический постер фикстуры или JPEG зарегистрированной записи из origin
+          content:
+            image/jpeg: {schema: {type: string, format: binary}}
+        '206': {description: Диапазон байтов}
+        '404': {description: Постер недоступен}
   /media/{id}/{file}:
     parameters:
       - {$ref: '#/components/parameters/ID'}
@@ -144,17 +157,21 @@ paths:
       responses:
         '200': {description: Состояние генератора нагрузки}
     post:
-      summary: Запустить нагрузку на 90 секунд или остановить при viewers = 0
+      summary: Запустить нагрузку для a, b или c на 90 секунд или остановить при viewers = 0
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [id, viewers]
+              required: [viewers]
               properties:
                 id: {type: string, enum: [a, b, c]}
                 viewers: {type: integer, minimum: 0, maximum: 60}
+              anyOf:
+                - required: [id]
+                - properties:
+                    viewers: {enum: [0]}
       responses:
         '200': {description: Состояние генератора}
         '400': {description: Ошибка параметров}
@@ -177,20 +194,28 @@ components:
       content:
         application/json:
           schema: {$ref: '#/components/schemas/Video'}
+    Unavailable:
+      description: При ACTIVE_LIMIT все три места выдачи заняты. Повторите запрос через Retry-After секунд. При ошибке прогрева нужен оператор.
+      headers:
+        Retry-After: {schema: {type: integer}}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Problem'}
     Error:
       description: Ошибка запроса
       content:
         application/json:
-          schema:
-            type: object
-            required: [code, message, request_id]
-            properties:
-              code: {type: string}
-              message: {type: string}
-              request_id: {type: string}
-              error_code: {type: string}
-              status_url: {type: string}
+          schema: {$ref: '#/components/schemas/Problem'}
   schemas:
+    Problem:
+      type: object
+      required: [code, message, request_id]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        request_id: {type: string}
+        error_code: {type: string}
+        status_url: {type: string}
     Policy:
       type: object
       properties:
@@ -201,7 +226,8 @@ components:
         max_attempts: {type: integer}
         min_replicas: {type: integer}
         max_replicas: {type: integer}
-        max_videos: {type: integer}
+        max_videos: {type: integer, example: 12}
+        max_active_videos: {type: integer, example: 3}
     Video:
       type: object
       required: [id, title, duration_seconds, state, available, playback_url, status_url, desired, ready, rps, mode, error_code]
@@ -209,6 +235,7 @@ components:
         id: {type: string}
         title: {type: string}
         duration_seconds: {type: integer}
+        registered_at: {type: string, format: date-time}
         state: {type: string, enum: [COLD, WARMING, HOT, COOLING, ERROR]}
         available: {type: boolean}
         playback_url: {type: string, description: Пустая строка до готовности}
@@ -223,7 +250,7 @@ components:
       additionalProperties: false
       required: [id, title, duration_seconds, origin_uri, profile, files]
       properties:
-        id: {type: string, pattern: '^[a-z0-9]([a-z0-9-]{0,52}[a-z0-9])?$'}
+        id: {type: string, pattern: '^([abc]|replay-[0-9a-f]{16})$'}
         title: {type: string}
         duration_seconds: {type: integer, minimum: 1}
         origin_uri: {type: string, example: 'origin://a'}

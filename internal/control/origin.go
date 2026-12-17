@@ -20,6 +20,8 @@ const maxJSON = 1 << 20
 
 var segment = regexp.MustCompile(`^seg[0-9]{3}\.ts$`)
 var validID = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]{0,52}[a-z0-9])?$`)
+var replayID = regexp.MustCompile(`^replay-[0-9a-f]{16}$`)
+var fixtureIDs = [...]string{"a", "b", "c"}
 
 type asset struct {
 	Path string `json:"path"`

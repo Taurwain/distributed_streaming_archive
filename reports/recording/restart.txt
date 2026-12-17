@@ -1,0 +1,13 @@
+PASS  catalog, auth, invalid path, idempotency, ID conflict
+PASS  C  manifest + first and last segment SHA-256
+deployment.apps/control restarted
+Waiting for deployment "control" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "control" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "control" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "control" rollout to finish: 0 of 1 updated replicas are available...
+deployment "control" successfully rolled out
+http://127.0.0.1:18080
+PASS  catalog after control restart
+PASS  C  manifest + first and last segment SHA-256
+replay-0574825b915cf604 2026-12-17T09:09:45.236619Z 20 HOT
+PASS  session VOD playlist + every segment SHA-256 after control restart

@@ -64,9 +64,16 @@ case ${1:-up} in
     tools
     check_demo_cluster
     scripts/build.sh
+    changes=$(kubectl apply -f deploy/metrics.yaml)
+    printf '%s\n' "$changes"
+    if grep -qx "configmap/prom configured" <<< "$changes"; then
+      kubectl -n archive rollout restart deploy/prom
+      kubectl -n archive rollout status deploy/prom --timeout=90s
+    fi
     kubectl apply -f deploy/control.yaml
     kubectl -n archive rollout restart deploy/control
     kubectl -n archive rollout status deploy/control --timeout=120s
+    scripts/live.sh start
     scripts/forward.sh
     ;;
   status)

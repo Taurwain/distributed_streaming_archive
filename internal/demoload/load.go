@@ -63,7 +63,13 @@ func (g *generator) start(w http.ResponseWriter, r *http.Request) {
 		ID      string `json:"id"`
 		Viewers int    `json:"viewers"`
 	}
-	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") || json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&in) != nil || in.Viewers < 0 || in.Viewers > 60 || (in.Viewers > 0 && in.ID != "a" && in.ID != "b" && in.ID != "c") {
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") || json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&in) != nil || in.Viewers < 0 || in.Viewers > 60 {
+		http.Error(w, "expected a, b or c and 0..60 viewers", 400)
+		return
+	}
+	// Only the fixtures have the fixed 30-segment sequence used by watch.
+	// Preserve the ID-less stop request used by the demo.
+	if in.ID != "a" && in.ID != "b" && in.ID != "c" && !(in.Viewers == 0 && in.ID == "") {
 		http.Error(w, "expected a, b or c and 0..60 viewers", 400)
 		return
 	}

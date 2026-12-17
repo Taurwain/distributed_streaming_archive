@@ -1,0 +1,13 @@
+--- PASS: TestPlayback (3.91s)
+    --- PASS: TestPlayback/a (1.50s)
+    --- PASS: TestPlayback/b (1.25s)
+    --- PASS: TestPlayback/c (1.16s)
+ok  	archive/cmd/delivery	4.924s
+--- PASS: TestPilot (0.73s)
+ok  	archive/cmd/recorder	1.783s
+ok  	archive/cmd/sessiondemo	1.010s
+ok  	archive/internal/cluster	1.081s
+--- PASS: TestPostgresLifecycle (0.23s)
+--- PASS: TestPostgresReplaySlots (0.14s)
+ok  	archive/internal/control	1.408s
+ok  	archive/internal/demoload	1.014s

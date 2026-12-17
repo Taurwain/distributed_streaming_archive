@@ -35,6 +35,21 @@ type operation struct {
 
 func seconds(n int) time.Duration { return time.Duration(n) * time.Second }
 
+var errActiveLimit = errors.New("active video limit reached")
+
+func (op operation) needsSlot() bool {
+	return op.Deleting || op.State == warming || op.State == hot || op.State == cooling
+}
+
+func (s *Server) reserveSlot() bool {
+	select {
+	case s.slots <- struct{}{}:
+		return true
+	default:
+		return false
+	}
+}
+
 func (s *Server) warm(op operation, now time.Time) operation {
 	return operation{State: warming, Generation: op.Generation + 1, Mode: s.cfg.Mode, Activity: now, Deadline: now.Add(seconds(s.policy.Timeout))}
 }
