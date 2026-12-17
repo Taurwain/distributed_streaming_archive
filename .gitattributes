@@ -4,3 +4,6 @@ vendor/** -diff linguist-vendored
 *.pptx binary
 *.png binary
 *.mp4 binary
+reports/v10/**/requests.jsonl -diff
+reports/v10/**/metrics.jsonl -diff
+reports/v10/**/forward.txt -diff
