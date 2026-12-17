@@ -830,6 +830,140 @@
       "seconds": 15,
       "p95Ms": 165.5,
       "dropped": 2
+    },
+    "long_replay": {
+      "seconds": 600,
+      "segments": 300,
+      "delay_s": 11.721
+    },
+    "delivery": {
+      "hls4": [
+        {
+          "common": 1394.0,
+          "p95_ms": 12141.0,
+          "common_p95_ms": 12140.4,
+          "start_ms": 111.2,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1360.0,
+          "p95_ms": 13955.5,
+          "common_p95_ms": 13955.0,
+          "start_ms": 116.7,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1324.0,
+          "p95_ms": 15085.3,
+          "common_p95_ms": 15085.6,
+          "start_ms": 99.5,
+          "stall_pct": 0.0
+        }
+      ],
+      "hls1": [
+        {
+          "common": 1394.0,
+          "p95_ms": 3108.1,
+          "common_p95_ms": 3108.2,
+          "start_ms": 71.8,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1360.0,
+          "p95_ms": 3937.1,
+          "common_p95_ms": 3937.1,
+          "start_ms": 77.0,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1324.0,
+          "p95_ms": 4070.5,
+          "common_p95_ms": 4070.5,
+          "start_ms": 80.5,
+          "stall_pct": 0.0
+        }
+      ],
+      "ll": [
+        {
+          "common": 1394.0,
+          "p95_ms": 641.9,
+          "common_p95_ms": 642.0,
+          "start_ms": 108.1,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1360.0,
+          "p95_ms": 654.9,
+          "common_p95_ms": 654.9,
+          "start_ms": 114.3,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1324.0,
+          "p95_ms": 772.0,
+          "common_p95_ms": 751.6,
+          "start_ms": 98.2,
+          "stall_pct": 0.0
+        }
+      ],
+      "rtc": [
+        {
+          "common": 1394.0,
+          "p95_ms": 74.2,
+          "common_p95_ms": 74.3,
+          "start_ms": 1009.2,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1360.0,
+          "p95_ms": 72.6,
+          "common_p95_ms": 72.8,
+          "start_ms": 155.9,
+          "stall_pct": 0.0
+        },
+        {
+          "common": 1324.0,
+          "p95_ms": 70.9,
+          "common_p95_ms": 69.8,
+          "start_ms": 34.5,
+          "stall_pct": 0.0
+        }
+      ]
+    },
+    "load": {
+      "phases": [
+        {
+          "phase": "before",
+          "readers": "1",
+          "frames": "896",
+          "span_s": "29.85",
+          "p50_ms": "717.4",
+          "p95_ms": "731.2",
+          "max_ms": "743.9"
+        },
+        {
+          "phase": "during",
+          "readers": "13",
+          "frames": "1801",
+          "span_s": "60.0",
+          "p50_ms": "716.6",
+          "p95_ms": "730.5",
+          "max_ms": "736.6"
+        },
+        {
+          "phase": "after",
+          "readers": "1",
+          "frames": "904",
+          "span_s": "30.08",
+          "p50_ms": "714.5",
+          "p95_ms": "728.0",
+          "max_ms": "732.4"
+        }
+      ],
+      "viewers": 12,
+      "parts": 3612,
+      "errors": 0,
+      "size": 362361996
     }
   },
   "checks": {
@@ -852,7 +986,7 @@
     "cooling": "reports/archive/rewarm.txt",
     "ll_hls": "reports/live/pilot.csv",
     "srt": "reports/live/srt-20261217T000338Z/check.json",
-    "webrtc": "reports/live/README.md",
+    "webrtc": "reports/live-comparison/profiles.csv",
     "recording": "reports/recording/README.md"
   }
 }

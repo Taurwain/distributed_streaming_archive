@@ -1,0 +1,33 @@
+{
+  "id": "replay-91739d16e918da99",
+  "command": "scripts/session.sh 600",
+  "requested_s": 600,
+  "service_exit_code": 0,
+  "service_limit": "20min",
+  "invocation_utc": "2026-12-17T17:06:21.335Z",
+  "service_elapsed_s": 612.720265,
+  "new_mp4_count": 1,
+  "mp4_last_write_utc": "2026-12-17T17:16:22.026+00:00",
+  "receipt_utc": "2026-12-17T17:16:33.756+00:00",
+  "recorder_utc": {
+    "hook_started": "2026-12-17T17:16:22+00:00",
+    "vod_verified": "2026-12-17T17:16:27+00:00",
+    "origin_verified": "2026-12-17T17:16:33+00:00",
+    "catalog_registered": "2026-12-17T17:16:33+00:00"
+  },
+  "registered_at_utc": "2026-12-17T17:16:33.748+00:00",
+  "last_write_to_registration_s": 11.721,
+  "session_status": "COLD",
+  "session_duration_s": 600,
+  "catalog_before": 6,
+  "catalog_after": 7,
+  "new_ids": 1,
+  "previous_ids_preserved": true,
+  "origin_budget_kib": 1048576,
+  "origin_before_kib": 119348,
+  "filesystem_available_before_kib": 147283408,
+  "origin_sums_sha256": "a6642ffa5b8603a2920d83d7827ac43142d64eb524d8a2bc5f03055096fd990c",
+  "origin_verified_files": 304,
+  "origin_after_kib": 421912,
+  "origin_recording_kib": 302564
+}

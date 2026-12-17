@@ -1,0 +1,175 @@
+{
+  "id": "replay-91739d16e918da99",
+  "requested_s": 600,
+  "started": "2026-12-17T17:16:41.014+00:00",
+  "checks": {
+    "source": "pass",
+    "timeline": "pass",
+    "catalog": "pass",
+    "chromium": "pass",
+    "gateway": "pass"
+  },
+  "source": {
+    "sha256": "91739d16e918da99123f1620b1b525d24df3d1f5dd06d0322726dd64a833032d",
+    "bytes": 300313677,
+    "duration_s": 599.967,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "receipts": 1
+  },
+  "vod": {
+    "segments": 300,
+    "endlist": true,
+    "duration_s": 599.967,
+    "min_segment_s": 1.967,
+    "max_segment_s": 2.0,
+    "max_segment_bytes": 1039264,
+    "local_files_verified": 304,
+    "sums_sha256": "a6642ffa5b8603a2920d83d7827ac43142d64eb524d8a2bc5f03055096fd990c",
+    "registration_sha256": "e9b0731de31bfc96da764d6f5309b5d9fbff927d9f880964b9eaaf64090112fc"
+  },
+  "timeline": {
+    "mp4_packets": 17999,
+    "hls_packets": 17999,
+    "max_offset_difference_us": 0,
+    "min_step_us": 33000,
+    "max_step_us": 34000,
+    "steps_over_50ms": 0
+  },
+  "catalog": {
+    "count": 7,
+    "registered_at": "2026-12-17T17:16:33.7482Z",
+    "duration_seconds": 600,
+    "initial_state": "COLD",
+    "initial_ready": 0,
+    "mode": "dynamic",
+    "before_count": 6,
+    "new_id": true,
+    "added_count": 1,
+    "prepare_http": 202,
+    "prepare_to_confirmed_hot_s": 4.014
+  },
+  "lifecycle": [
+    {
+      "time": "2026-12-17T17:16:41.853+00:00",
+      "status": {
+        "state": "WARMING",
+        "desired": 0,
+        "ready": 0,
+        "available": false
+      }
+    },
+    {
+      "time": "2026-12-17T17:16:42.856+00:00",
+      "status": {
+        "state": "WARMING",
+        "desired": 1,
+        "ready": 0,
+        "available": false
+      }
+    },
+    {
+      "time": "2026-12-17T17:16:44.861+00:00",
+      "status": {
+        "state": "WARMING",
+        "desired": 1,
+        "ready": 1,
+        "available": false
+      }
+    },
+    {
+      "time": "2026-12-17T17:16:45.863+00:00",
+      "status": {
+        "state": "HOT",
+        "desired": 1,
+        "ready": 1,
+        "available": true
+      }
+    }
+  ],
+  "chromium": {
+    "media": [
+      {
+        "file": "index.m3u8",
+        "http": 200,
+        "time": "2026-12-17T17:16:46.788+00:00"
+      },
+      {
+        "file": "seg000.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:46.900+00:00"
+      },
+      {
+        "file": "seg001.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:46.957+00:00"
+      },
+      {
+        "file": "seg002.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:46.979+00:00"
+      },
+      {
+        "file": "seg003.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:46.996+00:00"
+      },
+      {
+        "file": "seg298.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:47.982+00:00"
+      },
+      {
+        "file": "seg299.ts",
+        "http": 200,
+        "time": "2026-12-17T17:16:48.000+00:00"
+      }
+    ],
+    "page_errors": 0,
+    "seek_events": [
+      {
+        "name": "seeking",
+        "at_s": 597
+      },
+      {
+        "name": "seeked",
+        "at_s": 597.000913
+      },
+      {
+        "name": "ended",
+        "at_s": 599.966
+      }
+    ],
+    "version": "153.0.8010.12",
+    "prepare_http": 200,
+    "duration_s": 599.967,
+    "before_seek_s": 1.015549,
+    "width": 1280,
+    "height": 720,
+    "hls_js": "1.6.13",
+    "frames_before": 35,
+    "seek_at": "2026-12-17T17:16:47.966+00:00",
+    "target_s": 597,
+    "tail_frames": 88,
+    "last_frame_s": 599.933,
+    "ended": true,
+    "end_s": 599.966,
+    "frames_after": 124,
+    "video_error": 0
+  },
+  "gateway": {
+    "verified_segments": 300,
+    "failed": [],
+    "segment_bytes": 308995672,
+    "started": "2026-12-17T17:16:51.087+00:00",
+    "max_requests_per_s": 4,
+    "finished": "2026-12-17T17:18:06.651+00:00"
+  },
+  "finished": "2026-12-17T17:18:06.651+00:00"
+}

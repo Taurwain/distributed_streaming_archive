@@ -50,6 +50,16 @@ assert "PASS  session VOD" in (recorded / "restart.txt").read_text()
 assert "PASS, no horizontal overflow" in (recorded / "srt.txt").read_text()
 data["checks"]["recording"]="pass"
 data["evidence"]["recording"]="reports/recording/README.md"
+long_dir = reports / "long-replay"
+if (long_dir/"check/result.json").exists():
+    checked=json.loads((long_dir/"check/result.json").read_text())
+    session=json.loads((long_dir/"session.json").read_text())
+    assert checked["id"]==session["id"] and session["session_duration_s"]==600
+    assert set(checked["checks"])=={"source","timeline","catalog","chromium","gateway"}
+    assert all(v=="pass" for v in checked["checks"].values())
+    assert checked["gateway"]["verified_segments"]==checked["vod"]["segments"]
+    data["live"]["long_replay"]=dict(seconds=session["session_duration_s"],segments=checked["vod"]["segments"],
+        delay_s=session["last_write_to_registration_s"])
 old = reports / "v10/initial"
 first = json.loads((old/"comparison.json").read_text())
 lost = [r for r in map(json.loads,(old/"06-dynamic/requests.jsonl").read_text().splitlines()) if not r["ok"]]
@@ -77,4 +87,20 @@ if comparison.exists():
             points.append([round(row["t"]-marks["P1"],3),*ready])
     points.append([1020,*points[-1][1:]])
     data["archive"]["paired_trace"] = points
+live_dir = reports / "live-comparison"
+if (live_dir/"profiles.csv").exists():
+    with (live_dir/"profiles.csv").open() as f:
+        samples = list(csv.DictReader(f))
+    assert len(samples)==12 and all(row["software_target"] in ("pass","control") for row in samples)
+    data["live"]["delivery"] = {name:[{
+        k:float(v) for k,v in row.items() if k in ("p95_ms","start_ms","stall_pct","common","common_p95_ms")
+    } for row in samples if row["profile"]==name] for name in ("hls4","hls1","ll","rtc")}
+    assert all(len(v)==3 for v in data["live"]["delivery"].values())
+    data["evidence"]["webrtc"]="reports/live-comparison/profiles.csv"
+if (live_dir/"audience.csv").exists():
+    with (live_dir/"audience.csv").open() as f:
+        phases = list(csv.DictReader(f))
+    group=json.loads((live_dir/"load/summary.json").read_text())["audience"]
+    data["live"]["load"] = dict(phases=phases,viewers=group["viewers"],parts=group["parts"],
+                               errors=group["errors"],size=group["bytes"])
 (here / 'data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
