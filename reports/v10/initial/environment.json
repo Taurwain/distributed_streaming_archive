@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-17T09:03:43.094+00:00",
+  "app_commit": "893eb7bf3c350e2ebd08a55525ca48d12ef64c74",
+  "driver": {
+    "lab.sh": "674633dd0a043d7086fb6cad57d3e845fe1fa651d00a9520746933dee0ebfa44",
+    "compare.py": "ab80b217268667f01e13e2b3fac76dc7f3e4d3f717f37455f14dec5f95099e13",
+    "observe.py": "7d443b51ba784a077f347e03c6ff4c9e095ca6dbda7fbab2f49e98b7818861dc"
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "logical_cpus": 12,
+  "ram": "MemTotal:       16082568 kB",
+  "os": "Linux 7.3.5-arch1-1",
+  "python": "3.14.10",
+  "k8s": "v1.31.5+k3s1",
+  "disk": [
+    "/dev/nvme0n1p5",
+    "ext4"
+  ],
+  "local": "host HTTP via kubectl port-forward, 127.0.0.1:18081, k3d lab. OS page cache retained",
+  "load": "one connection and a whole segment per request, SHA-256 after timer, no retries"
+}

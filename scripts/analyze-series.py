@@ -57,6 +57,45 @@ def cold_check(samples, events):
                 all(s["videos"][k]["state"]=="COLD" for k in "abc") for s in last[-2:]))
 
 
+def transitions(samples, events):
+    """Delays to first observed Ready states, relative to their own phase starts."""
+    def delay(phase, reached):
+        begin = events[phase]["t"]
+        end = events[phase+"_end"]["t"]
+        return next((s["t"]-begin for s in samples if begin<=s["t"]<end
+                     and reached(s["videos"])), None)
+    return dict(p2_three_a_s=delay("P2", lambda v: v["a"]["ready"]==3),
+                p3_one_a_s=delay("P3", lambda v: v["a"]["ready"]==1),
+                p4_cold_ab_s=delay("P4", lambda v: all(v[k]["state"]=="COLD" for k in "ab")))
+
+
+def check_scaling(samples, events, cfg, requests):
+    """Audit the policy and each termination window, separately from P1 quality."""
+    def levels(phase, video):
+        begin, end = events[phase]["t"], events[phase+"_end"]["t"]
+        return [s["videos"][video]["ready"] for s in samples if begin<=s["t"]<end]
+    steady = ("P1","P2","P3")
+    if cfg["mode"] == "static":
+        correct = all(set(levels(phase, video)) == {3} for video in "ab" for phase in steady)
+    else:
+        correct = (all(set(levels(p, "b")) == {1} for p in steady)
+                   and set(levels("P1", "a")) == {1}
+                   and levels("P2", "a")[-1:] == [3]
+                   and levels("P3", "a")[-1:] == [1])
+    start, end = events["P3"]["t"], events["P3_end"]["t"]
+    stopping = {}
+    for row in samples:
+        for ts, uid, pod in row["events"]:
+            if start<=ts<end and pod and pod.get("video")=="a" and pod["terminating"]:
+                stopping.setdefault(uid,ts)
+    # Each client request is counted once even when both departing pods overlap.
+    window = [r for r in requests if r["id"]=="a" and
+              any(abs(cfg["epoch"]+r["t"]-at)<=10 for at in stopping.values())]
+    return dict(scaling_verified=correct, p3_terminations=len(stopping),
+                near_termination_requests=len(window),
+                near_termination_errors=sum(not x["ok"] for x in window))
+
+
 def read_run(folder, index, mode):
     path = folder / f"{index:02d}-{mode}"
     cfg, summary = read(path/"config.json"), read(path/"summary.json")
@@ -108,6 +147,11 @@ def read_run(folder, index, mode):
              peak_a=max(s["videos"]["a"]["ready"] for s in peak),
              peak_b=max(s["videos"]["b"]["ready"] for s in peak))
     r.update(memory_window(samples,summary["start"],summary["end"]))
+    r.update(transitions(samples,events))
+    r.update(check_scaling(samples,events,cfg,rows))
+    for phase in ("P2","P3"):
+        r[phase.lower()+"_p95_ms"]=summary["phases"][phase]["total"]["p95_ms"]
+    r["system_cpu_coverage_pct"]=100*summary["system_cpu_covered_pod_s"]/summary["system_pod_s"]
     r["warm_pass"]=warm<=60
     return r
 
@@ -126,6 +170,7 @@ def main():
         if not (folder/f"{i+1:02d}-{mode}"/"summary.json").exists() and args.partial:
             break
         row=read_run(folder,i+1,mode)
+        require(row["app_commit"]==environment["app_commit"],"unexpected application revision")
         rows.append(row)
         print(i+1,mode,"p95",row["p95_ms"],"errors",row["errors"],"CPU req",round(row["cpu_req_s"],3),
               "coverage",round(row["cpu_coverage_pct"],2),flush=True)
@@ -137,8 +182,9 @@ def main():
         s,d=sorted(pair,key=lambda v:v["mode"],reverse=True)
         same=all(s[k]==d[k] for k in ("bytes","workload","seed","app_commit","attempts"))
         savings=100*(1-d["cpu_req_s"]/s["cpu_req_s"])
-        one={"pair":i+1,"savings_pct":savings,"comparable":same,
-             "passed":same and savings>=20 and all(r["slo_pass"] for r in pair)}
+        scaled=all(r["scaling_verified"] for r in pair)
+        one={"pair":i+1,"savings_pct":savings,"comparable":same,"scaling_verified":scaled,
+             "passed":same and scaled and savings>=20 and all(r["slo_pass"] for r in pair)}
         for run in (s,d):
             for k in ("cpu_req_s","cpu_actual_s","p95_ms","errors_pct","slo_pass"):
                 one[run["mode"]+"_"+k]=run[k]

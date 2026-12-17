@@ -1,0 +1,86 @@
+{
+  "app_commit": "893eb7bf3c350e2ebd08a55525ca48d12ef64c74",
+  "pair": 2,
+  "mode": "dynamic",
+  "seed": 261219,
+  "epoch": 36368.97399562,
+  "start": "2026-12-17T09:39:14.748+00:00",
+  "initial": {
+    "a": {
+      "id": "a",
+      "title": "Северное сияние",
+      "duration_seconds": 60,
+      "state": "COLD",
+      "available": false,
+      "playback_url": "",
+      "status_url": "/api/videos/a/status",
+      "desired": 0,
+      "ready": 0,
+      "rps": 0,
+      "mode": "dynamic",
+      "error_code": ""
+    },
+    "b": {
+      "id": "b",
+      "title": "Орбита",
+      "duration_seconds": 60,
+      "state": "COLD",
+      "available": false,
+      "playback_url": "",
+      "status_url": "/api/videos/b/status",
+      "desired": 0,
+      "ready": 0,
+      "rps": 0,
+      "mode": "dynamic",
+      "error_code": ""
+    },
+    "c": {
+      "id": "c",
+      "title": "Прибой",
+      "duration_seconds": 60,
+      "state": "COLD",
+      "available": false,
+      "playback_url": "",
+      "status_url": "/api/videos/c/status",
+      "desired": 0,
+      "ready": 0,
+      "rps": 0,
+      "mode": "dynamic",
+      "error_code": ""
+    }
+  },
+  "hpa_rps": 6.0,
+  "window_s": 120,
+  "idle_s": 180,
+  "smoke": false,
+  "phases": [
+    [
+      "P1",
+      300,
+      10,
+      10
+    ],
+    [
+      "P2",
+      180,
+      30,
+      2
+    ],
+    [
+      "P3",
+      300,
+      2,
+      2
+    ],
+    [
+      "P4",
+      240,
+      0,
+      0
+    ]
+  ],
+  "requests_per_client_s": 0.5,
+  "timeout_s": 5,
+  "control_port": 18081,
+  "delivery_cpu_request_cores": 0.1
+}

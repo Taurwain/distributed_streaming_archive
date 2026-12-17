@@ -1,0 +1,35 @@
+[
+  {
+    "rps": 5,
+    "duration_s": 20,
+    "ready": 1,
+    "attempts": 100,
+    "errors": 0,
+    "errors_pct": 0.0,
+    "p95_ms": 19.628,
+    "bytes": 104625760,
+    "max_lag_ms": 0.64
+  },
+  {
+    "rps": 15,
+    "duration_s": 20,
+    "ready": 1,
+    "attempts": 300,
+    "errors": 0,
+    "errors_pct": 0.0,
+    "p95_ms": 19.972,
+    "bytes": 313877280,
+    "max_lag_ms": 1.0
+  },
+  {
+    "rps": 30,
+    "duration_s": 20,
+    "ready": 1,
+    "attempts": 600,
+    "errors": 0,
+    "errors_pct": 0.0,
+    "p95_ms": 19.3,
+    "bytes": 627754560,
+    "max_lag_ms": 1.51
+  }
+]

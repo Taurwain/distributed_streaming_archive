@@ -1,0 +1,8 @@
+2026-12-17T10:42:49Z delivery-a-57c479c65f-65ccc Killing Stopping container delivery
+2026-12-17T10:42:49Z delivery-a-57c479c65f SuccessfulDelete Deleted pod: delivery-a-57c479c65f-65ccc
+2026-12-17T10:42:49Z delivery-a-57c479c65f SuccessfulDelete Deleted pod: delivery-a-57c479c65f-lwctw
+2026-12-17T10:42:49Z delivery-a SuccessfulRescale New size: 1; reason: All metrics below target
+2026-12-17T10:42:49Z delivery-a ScalingReplicaSet Scaled down replica set delivery-a-57c479c65f to 1 from 3
+2026-12-17T10:42:50Z delivery-a-57c479c65f-65ccc Unhealthy Readiness probe failed: Get "http://10.42.0.70:8080/readyz": dial tcp 10.42.0.70:8080: connect: connection refused
+2026-12-17T10:42:50Z delivery-a-57c479c65f-lwctw Killing Stopping container delivery
+2026-12-17T10:42:50Z delivery-a-57c479c65f-lwctw Unhealthy Readiness probe failed: Get "http://10.42.0.71:8080/readyz": dial tcp 10.42.0.71:8080: connect: connection refused

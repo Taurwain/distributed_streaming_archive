@@ -1,0 +1,8 @@
+SIGTERM, ready=503, segment SHA-256 6c45717e26fd64d6f388dc5a6c7f273512b7eba6c8a7f1baebbf3e4f2339ce95
+PASS +0.102s health=200 seg027.ts=200 verified
+PASS +1.003s health=200 seg027.ts=200 verified
+PASS +2.003s health=200 seg027.ts=200 verified
+PASS +3.003s health=200 seg027.ts=200 verified
+PASS +4.003s health=200 seg027.ts=200 verified
+PASS +4.502s health=200 seg027.ts=200 verified
+PASS +5.017s clean exit
