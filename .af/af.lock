@@ -1,7 +1,0 @@
-version = 1
-
-[af]
-version = "0.15.4"
-
-[af.digests]
-x86_64-unknown-linux-musl = "sha256:42f4b34b35da97fedf3e91c6c91f314a346ebc6111e32676857da6106a61bed1"
